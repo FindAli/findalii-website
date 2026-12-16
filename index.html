@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FIND ALII. Specialty coffee education, barista training, coffee knowledge and Barista Mindset.">
+  <title>FIND ALII | Brew Better. Think Deeper.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #f5f1e9;
+      color: #29251f;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd5c8;
+    }
+    .logo {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    nav { display: flex; gap: 25px; font-size: 12px; }
+    nav a { text-transform: uppercase; letter-spacing: 1px; }
+    .hero {
+      min-height: 680px;
+      padding: 120px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #e9e1d4;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; }
+    h1 { font-size: clamp(55px, 9vw, 112px); line-height: .98; max-width: 900px; }
+    .hero p { margin-top: 30px; max-width: 440px; font-size: 16px; }
+    .button {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 15px 25px;
+      background: #34291f;
+      color: #fff;
+      width: fit-content;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    section { padding: 100px 8%; }
+    .intro { max-width: 850px; margin: auto; text-align: center; }
+    .intro h2 { font-size: clamp(35px, 5vw, 60px); line-height: 1.15; }
+    .intro p { max-width: 620px; margin: 25px auto 0; color: #71695e; }
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .photo-placeholder {
+      min-height: 470px;
+      background: #c7b9a5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5b4a39;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+    .about h2, .knowledge h2, .book h2 { font-size: clamp(40px, 5vw, 65px); line-height: 1.1; }
+    .about p { margin-top: 22px; color: #71695e; }
+    .knowledge {
+      background: #30271f;
+      color: #f5f1e9;
+    }
+    .knowledge p { color: #c7bdb0; margin-top: 20px; max-width: 600px; }
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 55px;
+    }
+    .topic {
+      border-top: 1px solid #71675b;
+      padding-top: 20px;
+    }
+    .topic h3 { font-size: 26px; }
+    .topic p { font-size: 13px; }
+    .book {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .book-cover {
+      background: #47372b;
+      color: #f5f1e9;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 35px;
+    }
+    .book-cover strong { font-size: 12px; letter-spacing: 4px; }
+    .book-cover span {
+      font-family: 'Playfair Display', serif;
+      font-size: 55px;
+      line-height: 1;
+      margin-top: 35px;
+    }
+    .journal { background: #e9e1d4; }
+    .journal h2 { font-size: 55px; }
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .journal-card { border-top: 1px solid #b9ad9d; padding-top: 20px; }
+    .journal-card h3 { font-size: 27px; }
+    .journal-card p { font-size: 13px; color: #71695e; margin-top: 12px; }
+    .contact { text-align: center; }
+    .contact h2 { font-size: clamp(45px, 7vw, 80px); }
+    .contact p { margin-top: 20px; }
+    footer {
+      padding: 30px 7%;
+      border-top: 1px solid #ddd5c8;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #71695e;
+    }
+    @media (max-width: 700px) {
+      header { flex-direction: column; gap: 18px; }
+      nav { gap: 13px; flex-wrap: wrap; justify-content: center; }
+      .hero { min-height: 570px; padding: 90px 7%; }
+      section { padding: 75px 7%; }
+      .about, .book { grid-template-columns: 1fr; gap: 35px; }
+      .topics, .journal-grid { grid-template-columns: 1fr; }
+      .photo-placeholder { min-height: 320px; }
+      footer { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="#">FIND ALII.</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#knowledge">Coffee</a>
+      <a href="#book">Book</a>
+      <a href="#journal">Journal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Specialty Coffee · Education · Perspective</div>
+      <h1>BREW BETTER.<br>THINK DEEPER.</h1>
+      <p>Coffee education for baristas who want to understand more than the recipe.</p>
+      <a class="button" href="#about">Discover My Work</a>
+    </section>
+
+    <section class="intro">
+      <div class="eyebrow">Beyond the Recipe</div>
+      <h2>Coffee is more than what happens in the cup.</h2>
+      <p>It is science, craft, curiosity and the decisions behind every brew. My work is about understanding those details and sharing what they teach us.</p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="photo-placeholder">YOUR PORTRAIT PHOTO</div>
+      <div>
+        <div class="eyebrow">About Find Alii</div>
+        <h2>A professional behind every cup.</h2>
+        <p>I am a specialty coffee professional, educator and author. My work explores coffee quality, sensory skills, espresso calibration and the mindset behind better barista work.</p>
+        <p>I believe real progress comes from asking better questions, building strong references and understanding why things happen.</p>
+      </div>
+    </section>
+
+    <section class="knowledge" id="knowledge">
+      <div class="eyebrow">Coffee Knowledge</div>
+      <h2>Understand the coffee.<br>Improve the craft.</h2>
+      <p>Practical knowledge and deeper explanations for people who want to develop their coffee skills.</p>
+      <div class="topics">
+        <div class="topic">
+          <h3>Espresso</h3>
+          <p>Extraction, calibration, grind behaviour and consistency.</p>
+        </div>
+        <div class="topic">
+          <h3>Sensory</h3>
+          <p>Learn to taste, identify and understand what is in your cup.</p>
+        </div>
+        <div class="topic">
+          <h3>Barista Skills</h3>
+          <p>Technique, workflow, standards and professional development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" id="book">
+      <div class="book-cover">
+        <strong>FIND ALII</strong>
+        <span>Barista<br>Mindset</span>
+      </div>
+      <div>
+        <div class="eyebrow">The Book</div>
+        <h2>Barista Mindset.</h2>
+        <p>A different way to approach the craft. Build your knowledge, question your habits and develop the thinking behind your work.</p>
+        <a class="button" href="#contact">Ask About the Book</a>
+      </div>
+    </section>
+
+    <section class="journal" id="journal">
+      <div class="eyebrow">Ideas & Observations</div>
+      <h2>The Coffee Journal.</h2>
+      <div class="journal-grid">
+        <article class="journal-card">
+          <h3>Curiosity Beats Pretending.</h3>
+          <p>Good professionals keep asking questions. Learning starts when you admit what you do not know.</p>
+        </article>
+        <article class="journal-card">
+          <h3>Consistency Is a Decision.</h3>
+          <p>Great coffee depends on repeatable standards, not just a good recipe.</p>
+        </article>
+        <article class="journal-card">
+          <h3>Learn to Taste.</h3>
+          <p>Build sensory references and understand what your coffee is telling you.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="eyebrow">Let's Work Together</div>
+      <h2>Have a coffee project in mind?</h2>
+      <p>For education, collaborations, content and professional enquiries.</p>
+      <a class="button" href="mailto:hello@findalii.online">Get in Touch</a>
+      <p>
+        <a href="https://www.instagram.com/find.alii/" target="_blank">Instagram</a>
+        &nbsp; · &nbsp;
+        <a href="https://www.youtube.com/@Brewsbyali" target="_blank">YouTube</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 FIND ALII.</span>
+    <span>Brew better. Think deeper.</span>
+  </footer>
+</body>
+</html>
