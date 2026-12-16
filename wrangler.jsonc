@@ -1,0 +1,28 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "findalii",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/admin*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "findalii-content",
+      "database_id": "00000000-00000006-00005143-8a046fd1c8676ab95eb572422cf1986c"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "findalii-media"
+    }
+  ]
+}
