@@ -4,13 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FIND ALII. Specialty coffee education, barista training, coffee knowledge and Barista Mindset.">
-  <title>FIND ALII | Brew Better. Think Deeper.</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Findalii — Professional barista, coffee educator and author. Learn espresso, extraction, sensory skills and the mindset behind professional coffee.">
+  <title>Findalii — Professional Barista & Coffee Educator</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --white: #FFFFFF;
+      --black: #171717;
+      --indigo: #272B4A;
+      --muted: #777777;
+      --line: rgba(23,23,23,.15);
+      --space: 100px;
+      --side: 8%;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -19,13 +31,15 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 85px;
     }
 
     body {
-      background: #f5f1e9;
-      color: #29251f;
+      background: var(--white);
+      color: var(--black);
       font-family: 'DM Sans', sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -33,46 +47,63 @@
       text-decoration: none;
     }
 
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1500px;
+      margin: auto;
+    }
+
+    /* HEADER */
+
     header {
-      padding: 18px 7%;
+      min-height: 78px;
+      padding: 18px var(--side);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #ddd5c8;
+      justify-content: space-between;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
     .logo {
-      font-size: 21px;
+      font-size: 25px;
       font-weight: 700;
-      letter-spacing: 2.5px;
+      letter-spacing: -0.07em;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      margin-top: 1px;
     }
 
     nav {
       display: flex;
-      gap: 18px;
-      font-size: 11px;
+      align-items: center;
+      gap: 24px;
     }
 
     nav a {
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: color .2s ease;
     }
 
-    .hero {
-      min-height: 590px;
-      padding: 90px 8%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: #e9e1d4;
+    nav a:hover {
+      color: var(--indigo);
     }
 
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
+    /* GENERAL TYPOGRAPHY */
 
     h1, h2, h3 {
       font-family: 'Playfair Display', serif;
@@ -80,207 +111,541 @@
     }
 
     h1 {
-      font-size: clamp(48px, 8vw, 100px);
-      line-height: .98;
-      max-width: 900px;
+      font-size: clamp(64px, 10vw, 138px);
+      line-height: .8;
+      letter-spacing: -.07em;
     }
 
-    .hero p {
-      margin-top: 22px;
-      max-width: 440px;
-      font-size: 15px;
+    h2 {
+      font-size: clamp(43px, 6vw, 78px);
+      line-height: .85;
+      letter-spacing: -.07em;
     }
 
-    .button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 12px 20px;
-      background: #34291f;
-      color: #fff;
-      width: fit-content;
+    h3 {
+      font-size: 27px;
+      line-height: .95;
+      letter-spacing: -.05em;
+    }
+
+    .eyebrow {
       font-size: 10px;
-      letter-spacing: 1.5px;
+      font-weight: 600;
+      letter-spacing: .13em;
       text-transform: uppercase;
-      transition: background 250ms ease, transform 250ms ease;
+      margin-bottom: 22px;
     }
 
-    .button:hover {
-      background: #594536;
-      transform: translateY(-2px);
+    .body-copy {
+      max-width: 590px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
     }
 
     section {
-      padding: 75px 8%;
+      padding: var(--space) var(--side);
     }
 
-    .intro {
+    /* BUTTONS */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 23px;
+      margin-top: 27px;
+      background: var(--indigo);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .button:hover {
+      background: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid var(--black);
+      color: var(--black);
+    }
+
+    .button-outline:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 710px;
+      padding: 105px var(--side);
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .hero h1 {
       max-width: 850px;
-      margin: auto;
-      text-align: center;
     }
 
-    .intro h2 {
-      font-size: clamp(32px, 4.8vw, 55px);
-      line-height: 1.15;
+    .hero-description {
+      max-width: 470px;
+      margin-top: 28px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
     }
 
-    .intro p {
-      max-width: 620px;
-      margin: 18px auto 0;
-      color: #71695e;
-      font-size: 14px;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
+
+    .hero-visual {
+      min-height: 470px;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual::after {
+      content: "Findalii";
+      position: absolute;
+      right: -10px;
+      bottom: -35px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(75px, 10vw, 140px);
+      letter-spacing: -.08em;
+      opacity: .09;
+    }
+
+    .visual-caption {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* ABOUT */
 
     .about {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
+      grid-template-columns: .9fr 1.1fr;
       align-items: center;
+      gap: 75px;
+      border-top: 1px solid var(--line);
     }
 
-    .photo-placeholder {
-      min-height: 400px;
-      background: #c7b9a5;
+    .portrait {
+      min-height: 540px;
+      background: var(--indigo);
+      color: var(--white);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #5b4a39;
-      letter-spacing: 2px;
-      font-size: 11px;
-    }
-
-    .about h2,
-    .knowledge h2,
-    .book h2 {
-      font-size: clamp(36px, 4.8vw, 58px);
-      line-height: 1.1;
-    }
-
-    .about p {
-      margin-top: 16px;
-      color: #71695e;
-      font-size: 14px;
-    }
-
-    .knowledge {
-      background: #30271f;
-      color: #f5f1e9;
-    }
-
-    .knowledge p {
-      color: #c7bdb0;
-      margin-top: 15px;
-      max-width: 600px;
-      font-size: 14px;
-    }
-
-    .topics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 40px;
-    }
-
-    .topic {
-      border-top: 1px solid #71675b;
-      padding-top: 15px;
-    }
-
-    .topic h3 {
-      font-size: 23px;
-    }
-
-    .topic p {
-      font-size: 12px;
-    }
-
-    .book {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .book-cover {
-      background: #47372b;
-      color: #f5f1e9;
-      min-height: 360px;
-      display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 30px;
+      padding: 25px;
+      font-size: 10px;
+      letter-spacing: .12em;
     }
 
-    .book-cover strong {
-      font-size: 11px;
-      letter-spacing: 3px;
+    .about h2 {
+      margin-bottom: 28px;
     }
 
-    .book-cover span {
+    .about .body-copy + .body-copy {
+      margin-top: 16px;
+    }
+
+    .social-handle {
+      margin-top: 24px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .social-handle a {
+      color: var(--indigo);
+    }
+
+    /* JOURNEY */
+
+    .journey {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .journey-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 65px;
+    }
+
+    .journey h2 {
+      max-width: 750px;
+    }
+
+    .journey-intro .body-copy {
+      max-width: 300px;
+      color: rgba(255,255,255,.6);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .timeline-item {
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.4);
+    }
+
+    .timeline-year {
+      color: #AEB2D0;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 12px;
+    }
+
+    .timeline-location {
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item ul {
+      list-style: none;
+    }
+
+    .timeline-item li {
+      font-size: 12px;
+      line-height: 1.8;
+      color: rgba(255,255,255,.78);
+    }
+
+    /* PHILOSOPHY */
+
+    .philosophy {
+      text-align: center;
+    }
+
+    .philosophy h2 {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .philosophy .body-copy {
+      margin: 25px auto 0;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 65px;
+      text-align: left;
+    }
+
+    .principle {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .principle span {
+      display: block;
       font-family: 'Playfair Display', serif;
-      font-size: 48px;
-      line-height: 1;
-      margin-top: 28px;
+      font-size: 29px;
+      line-height: .95;
+      letter-spacing: -.05em;
     }
 
-    .journal {
-      background: #e9e1d4;
+    .principle p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 13px;
     }
 
-    .journal h2 {
-      font-size: 48px;
+    /* WORK */
+
+    .work {
+      background: var(--indigo);
+      color: var(--white);
     }
 
-    .journal-grid {
+    .work h2 {
+      max-width: 750px;
+    }
+
+    .work .body-copy {
+      color: rgba(255,255,255,.7);
+      margin-top: 22px;
+    }
+
+    .work-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 30px;
+      gap: 30px;
+      margin-top: 65px;
     }
 
-    .journal-card {
-      border-top: 1px solid #b9ad9d;
-      padding-top: 15px;
+    .work-card {
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.45);
     }
 
-    .journal-card h3 {
-      font-size: 24px;
+    .work-card h3 {
+      margin-bottom: 17px;
     }
 
-    .journal-card p {
+    .work-card p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255,255,255,.72);
+    }
+
+    .work-card a {
+      display: inline-block;
+      margin-top: 24px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255,255,255,.65);
+      font-size: 11px;
+    }
+
+    .work-card a:hover {
+      border-color: var(--white);
+    }
+
+    /* EBOOK */
+
+    .ebook {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .ebook-cover {
+      min-height: 520px;
+      padding: 45px;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ebook-cover::after {
+      content: "M";
+      position: absolute;
+      right: -20px;
+      bottom: -100px;
+      font-family: 'Playfair Display', serif;
+      font-size: 370px;
+      line-height: 1;
+      color: rgba(255,255,255,.045);
+    }
+
+    .cover-brand,
+    .cover-bottom {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .13em;
+    }
+
+    .cover-title {
+      position: relative;
+      z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(55px, 7vw, 90px);
+      line-height: .78;
+      letter-spacing: -.07em;
+    }
+
+    .ebook-content h2 {
+      margin-bottom: 22px;
+    }
+
+    .ebook-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      letter-spacing: -.06em;
+      margin-top: 25px;
+    }
+
+    .ebook-note {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .ebook-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .inside {
+      margin-top: 45px;
+    }
+
+    .inside h3 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .chapter-list {
+      list-style: none;
+      counter-reset: chapter;
+    }
+
+    .chapter-list li {
+      counter-increment: chapter;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 15px;
       font-size: 12px;
-      color: #71695e;
-      margin-top: 10px;
     }
+
+    .chapter-list li::before {
+      content: counter(chapter, decimal-leading-zero);
+      color: var(--indigo);
+      font-weight: 700;
+    }
+
+    .more-inside {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .for-who {
+      margin-top: 35px;
+    }
+
+    .for-who h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .for-who ul {
+      list-style: none;
+    }
+
+    .for-who li {
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .for-who li::before {
+      content: "— ";
+      color: var(--indigo);
+    }
+
+    .not-for {
+      margin-top: 15px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* CONTACT */
 
     .contact {
+      background: var(--black);
+      color: var(--white);
       text-align: center;
     }
 
     .contact h2 {
-      font-size: clamp(40px, 6.5vw, 72px);
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    .contact p {
-      margin-top: 15px;
-      font-size: 14px;
+    .contact .body-copy {
+      color: rgba(255,255,255,.65);
+      margin: 25px auto 0;
     }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 25px;
+      margin-top: 38px;
+    }
+
+    .contact-links a {
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.5);
+      padding-bottom: 5px;
+    }
+
+    .contact-links a:hover {
+      color: #AEB2D0;
+    }
+
+    .contact .button {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .contact .button:hover {
+      background: var(--indigo);
+      color: var(--white);
+    }
+
+    /* FOOTER */
 
     footer {
-      padding: 22px 7%;
-      border-top: 1px solid #ddd5c8;
+      background: var(--black);
+      color: var(--white);
+      border-top: 1px solid rgba(255,255,255,.18);
+      padding: 25px var(--side);
       display: flex;
       justify-content: space-between;
-      font-size: 10px;
-      color: #71695e;
+      align-items: center;
+      gap: 20px;
     }
 
-    /* Scroll reveal animation */
+    footer .logo {
+      font-size: 20px;
+    }
+
+    footer p {
+      font-size: 10px;
+      color: rgba(255,255,255,.55);
+    }
+
+    /* SCROLL REVEAL */
+
     .scroll-reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(25px);
       transition:
         opacity 700ms ease,
         transform 700ms cubic-bezier(.2,.7,.2,1);
@@ -292,7 +657,6 @@
       transform: translateY(0);
     }
 
-    /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -305,180 +669,562 @@
       }
     }
 
-    /* Mobile layout */
+    /* TABLET */
+
+    @media (max-width: 950px) {
+      :root {
+        --space: 80px;
+        --side: 6%;
+      }
+
+      .hero {
+        grid-template-columns: 1fr .8fr;
+        gap: 30px;
+      }
+
+      .about,
+      .ebook {
+        gap: 40px;
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 40px;
+      }
+
+      .principles {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* MOBILE */
+
     @media (max-width: 700px) {
+      :root {
+        --space: 68px;
+        --side: 7%;
+      }
+
       header {
+        min-height: auto;
+        padding: 15px 7%;
         flex-direction: column;
-        gap: 14px;
+        gap: 13px;
+      }
+
+      .logo {
+        font-size: 23px;
       }
 
       nav {
-        gap: 10px;
-        flex-wrap: wrap;
         justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 17px;
+      }
+
+      nav a {
         font-size: 10px;
       }
 
       .hero {
-        min-height: 500px;
-        padding: 75px 7%;
+        min-height: auto;
+        padding-top: 90px;
+        padding-bottom: 65px;
+        grid-template-columns: 1fr;
+        gap: 38px;
       }
 
       h1 {
-        font-size: clamp(45px, 12vw, 70px);
+        font-size: clamp(60px, 14vw, 92px);
+        line-height: .82;
+        letter-spacing: -.07em;
       }
 
-      section {
-        padding: 55px 7%;
+      h2 {
+        font-size: clamp(43px, 11vw, 62px);
+        line-height: .88;
+        letter-spacing: -.066em;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-visual {
+        min-height: 330px;
       }
 
       .about,
-      .book {
+      .ebook {
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 35px;
       }
 
-      .photo-placeholder {
-        min-height: 280px;
+      .portrait {
+        min-height: 390px;
       }
 
-      .topics,
-      .journal-grid {
+      .journey-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 45px;
+      }
+
+      .timeline {
         grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .timeline-year {
+        margin-bottom: 16px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+        margin-top: 45px;
+      }
+
+      .principle span {
+        font-size: 25px;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-top: 45px;
+      }
+
+      .ebook-cover {
+        min-height: 410px;
+        padding: 30px;
+      }
+
+      .cover-title {
+        font-size: 68px;
+      }
+
+      .ebook-price {
+        font-size: 43px;
+      }
+
+      .contact-links {
         gap: 18px;
-      }
-
-      .journal h2 {
-        font-size: 40px;
-      }
-
-      .book-cover {
-        min-height: 320px;
       }
 
       footer {
         flex-direction: column;
-        gap: 8px;
+        align-items: flex-start;
+        gap: 9px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      nav {
+        gap: 10px 13px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .ebook-actions {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <a class="logo" href="#">FIND ALII.</a>
 
-    <nav>
-      <a href="#about">About</a>
-      <a href="#knowledge">Coffee</a>
-      <a href="#book">Book</a>
-      <a href="#journal">Journal</a>
+  <header>
+    <a class="logo" href="#home">
+      Findalii
+      <span class="brand-subtitle">BREWSBYALI · PROFESSIONAL BARISTA</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About me</a>
+      <a href="#journey">My journey</a>
+      <a href="#work">My work</a>
+      <a href="#ebook">The ebook</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="eyebrow">Specialty Coffee · Education · Perspective</div>
-      <h1>BREW BETTER.<br>THINK DEEPER.</h1>
-      <p>Coffee education for baristas who want to understand more than the recipe.</p>
-      <a class="button" href="#about">Discover My Work</a>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+      <div>
+        <div class="eyebrow">Findalii · BrewsbyAli</div>
+        <div class="eyebrow">Professional barista</div>
+
+        <h1>Skill gets you in.<br>Mindset takes you further.</h1>
+
+        <p class="hero-description">
+          Head barista and social media manager at KB Specialty Coffee
+          in Kuwait. I teach baristas how to dial in, brew, taste and grow.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#ebook">Get the ebook</a>
+          <a class="button button-outline" href="#contact">Work with me</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <span class="visual-caption">Professional barista · Coffee educator</span>
+      </div>
+
     </section>
 
-    <section class="intro">
-      <div class="eyebrow">Beyond the Recipe</div>
-      <h2>Coffee is more than what happens in the cup.</h2>
-      <p>It is science, craft, curiosity and the decisions behind every brew. My work is about understanding those details and sharing what they teach us.</p>
-    </section>
+    <!-- ABOUT ME -->
 
     <section class="about" id="about">
-      <div class="photo-placeholder">YOUR PORTRAIT PHOTO</div>
 
-      <div>
-        <div class="eyebrow">About Find Alii</div>
-        <h2>A professional behind every cup.</h2>
-        <p>I am a specialty coffee professional, educator and author. My work explores coffee quality, sensory skills, espresso calibration and the mindset behind better barista work.</p>
-        <p>I believe real progress comes from asking better questions, building strong references and understanding why things happen.</p>
-      </div>
-    </section>
-
-    <section class="knowledge" id="knowledge">
-      <div class="eyebrow">Coffee Knowledge</div>
-      <h2>Understand the coffee.<br>Improve the craft.</h2>
-      <p>Practical knowledge and deeper explanations for people who want to develop their coffee skills.</p>
-
-      <div class="topics">
-        <div class="topic">
-          <h3>Espresso</h3>
-          <p>Extraction, calibration, grind behaviour and consistency.</p>
-        </div>
-
-        <div class="topic">
-          <h3>Sensory</h3>
-          <p>Learn to taste, identify and understand what is in your cup.</p>
-        </div>
-
-        <div class="topic">
-          <h3>Barista Skills</h3>
-          <p>Technique, workflow, standards and professional development.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="book" id="book">
-      <div class="book-cover">
-        <strong>FIND ALII</strong>
-        <span>Barista<br>Mindset</span>
+      <div class="portrait">
+        YOUR PORTRAIT PHOTO
       </div>
 
       <div>
-        <div class="eyebrow">The Book</div>
-        <h2>Barista Mindset.</h2>
-        <p>A different way to approach the craft. Build your knowledge, question your habits and develop the thinking behind your work.</p>
-        <a class="button" href="#contact">Ask About the Book</a>
+        <div class="eyebrow">About me</div>
+
+        <h2>My name is Uwimana Ally.</h2>
+
+        <p class="body-copy">
+          My name is Uwimana Ally, and I go by the name find.alii.
+          I’m a professional barista from Rwanda, working as head barista
+          and social media manager at KB Specialty Coffee in Kuwait.
+          My path started in 2019 in Saudi Arabia and has taken me through
+          Qatar to Kuwait.
+        </p>
+
+        <p class="body-copy">
+          I teach baristas and coffee lovers how to dial in espresso,
+          brew by hand, taste with intention, and build the mindset
+          that turns a job behind the bar into a career.
+        </p>
+
+        <p class="body-copy">
+          BrewsbyAli is where I share what I learn: espresso and dialing in,
+          manual brewing and extraction, sensory skills, coffee science,
+          and the confidence that carries a barista through a busy shift.
+        </p>
+
+        <div class="social-handle">
+          Find me on Instagram:
+          <a href="https://www.instagram.com/find.alii/"
+             target="_blank" rel="noopener noreferrer">@find.alii</a>
+        </div>
+
       </div>
+
     </section>
 
-    <section class="journal" id="journal">
-      <div class="eyebrow">Ideas & Observations</div>
-      <h2>The Coffee Journal.</h2>
+    <!-- JOURNEY -->
 
-      <div class="journal-grid">
-        <article class="journal-card">
-          <h3>Curiosity Beats Pretending.</h3>
-          <p>Good professionals keep asking questions. Learning starts when you admit what you do not know.</p>
-        </article>
+    <section class="journey" id="journey">
 
-        <article class="journal-card">
-          <h3>Consistency Is a Decision.</h3>
-          <p>Great coffee depends on repeatable standards, not just a good recipe.</p>
-        </article>
+      <div class="journey-intro">
+        <div>
+          <div class="eyebrow">My journey</div>
+          <h2>Four cafés.<br>Three countries.</h2>
+        </div>
 
-        <article class="journal-card">
-          <h3>Learn to Taste.</h3>
-          <p>Build sensory references and understand what your coffee is telling you.</p>
-        </article>
+        <p class="body-copy">
+          From 2019 to today. Every workplace added
+          a new lesson to my professional journey.
+        </p>
       </div>
+
+      <div class="timeline">
+
+        <article class="timeline-item">
+          <div class="timeline-year">2019</div>
+          <h3>Soren Specialty Coffee</h3>
+          <p class="timeline-location">Saudi Arabia</p>
+          <ul>
+            <li>Social media manager</li>
+            <li>Senior barista</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-year">2023</div>
+          <h3>Wayz Specialty Coffee</h3>
+          <p class="timeline-location">Saudi Arabia</p>
+          <ul>
+            <li>Social media manager</li>
+            <li>Head barista</li>
+            <li>Assistant supervisor</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-year">2025</div>
+          <h3>Hundred Coffee</h3>
+          <p class="timeline-location">Qatar</p>
+          <ul>
+            <li>Head barista</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <h3>KB Specialty Coffee</h3>
+          <p class="timeline-location">Kuwait</p>
+          <ul>
+            <li>Head barista</li>
+            <li>Social media manager</li>
+          </ul>
+        </article>
+
+      </div>
+
     </section>
+
+    <!-- PHILOSOPHY -->
+
+    <section class="philosophy">
+
+      <div class="eyebrow">My philosophy</div>
+
+      <h2>Skill gets you behind the bar. Mindset keeps you there and takes you further.</h2>
+
+      <p class="body-copy">
+        I teach both, starting from the fundamentals.
+      </p>
+
+      <div class="principles">
+
+        <div class="principle">
+          <span>Skill is the key.</span>
+          <p>Build the fundamentals and keep improving your technique.</p>
+        </div>
+
+        <div class="principle">
+          <span>Mindset makes the professional.</span>
+          <p>Develop the thinking that supports your work.</p>
+        </div>
+
+        <div class="principle">
+          <span>Know coffee first.</span>
+          <p>Understand coffee before you chase recipes.</p>
+        </div>
+
+        <div class="principle">
+          <span>Espresso builds confidence.</span>
+          <p>Learn to dial in with purpose and consistency.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MY WORK -->
+
+    <section class="work" id="work">
+
+      <div class="eyebrow">My work</div>
+
+      <h2>Training, partnerships and free lessons.</h2>
+
+      <p class="body-copy">
+        For people who love coffee and want to understand
+        more about the craft.
+      </p>
+
+      <div class="work-grid">
+
+        <article class="work-card">
+          <h3>Barista training</h3>
+
+          <p>
+            Espresso and dial-in, manual brewing and extraction,
+            sensory skills and coffee science, for baristas at any level.
+          </p>
+
+          <a href="mailto:hello@findalii.online?subject=Barista%20Training">
+            Ask about training →
+          </a>
+        </article>
+
+        <article class="work-card">
+          <h3>Brand collaborations</h3>
+
+          <p>
+            Content and education partnerships with coffee brands,
+            cafés and roasters.
+          </p>
+
+          <a href="mailto:hello@findalii.online?subject=Brand%20Collaboration">
+            Start a collaboration →
+          </a>
+        </article>
+
+        <article class="work-card">
+          <h3>Free lessons</h3>
+
+          <p>
+            Short coffee lessons and behind-the-bar work,
+            shared through my social media channels.
+          </p>
+
+          <a href="https://www.instagram.com/find.alii/"
+             target="_blank" rel="noopener noreferrer">
+            Instagram →
+          </a>
+          <br>
+          <a href="https://www.youtube.com/@Brewsbyali"
+             target="_blank" rel="noopener noreferrer">
+            YouTube →
+          </a>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- EBOOK -->
+
+    <section class="ebook" id="ebook">
+
+      <div class="ebook-cover">
+
+        <div class="cover-brand">Findalii · BrewsbyAli</div>
+
+        <div class="cover-title">
+          The<br>Barista’s<br>Mindset
+        </div>
+
+        <div class="cover-bottom">
+          BUILD CONFIDENCE · MASTER SKILLS · GROW
+        </div>
+
+      </div>
+
+      <div class="ebook-content">
+
+        <div class="eyebrow">The ebook</div>
+
+        <h2>Build confidence.<br>Master skills.<br>Grow your career.</h2>
+
+        <p class="body-copy">
+          The complete barista training system, as an instant PDF.
+          A practical guide to developing your skills, understanding
+          coffee and building the mindset of a professional barista.
+        </p>
+
+        <div class="ebook-price">$19.95</div>
+
+        <p class="ebook-note">
+          Instant PDF access. Physical copies coming soon.
+        </p>
+
+        <div class="ebook-actions">
+          <a class="button"
+             href="mailto:hello@findalii.online?subject=The%20Barista%27s%20Mindset%20Ebook">
+            Get instant access
+          </a>
+        </div>
+
+        <div class="inside">
+          <h3>Inside the ebook</h3>
+
+          <ol class="chapter-list">
+            <li>Skill Is the Key</li>
+            <li>The Mindset of a Professional Barista</li>
+            <li>Understanding Coffee (The Foundation)</li>
+            <li>Espresso: The Confidence Machine</li>
+          </ol>
+
+          <p class="more-inside">
+            And more inside the full PDF.
+          </p>
+        </div>
+
+        <div class="for-who">
+          <h3>Who it’s for</h3>
+
+          <ul>
+            <li>Baristas who feel like “just a barista”</li>
+            <li>People who panic during rushes and want mental strategies</li>
+            <li>Coffee lovers who want to understand extraction</li>
+            <li>Anyone aiming for a specialty café or head barista role</li>
+          </ul>
+
+          <p class="not-for">
+            Not for people who only want drink recipes.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
 
     <section class="contact" id="contact">
-      <div class="eyebrow">Let's Work Together</div>
-      <h2>Have a coffee project in mind?</h2>
-      <p>For education, collaborations, content and professional enquiries.</p>
-      <a class="button" href="mailto:hello@findalii.online">Get in Touch</a>
 
-      <p>
-        <a href="https://www.instagram.com/find.alii/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        &nbsp; · &nbsp;
-        <a href="https://www.youtube.com/@Brewsbyali" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <div class="eyebrow">Contact</div>
+
+      <h2>Let's build something around coffee.</h2>
+
+      <p class="body-copy">
+        Training, a collaboration, or a question about the ebook.
+        Get in touch.
       </p>
+
+      <a class="button"
+         href="mailto:hello@findalii.online">
+        Send an email
+      </a>
+
+      <div class="contact-links">
+
+        <a href="https://www.instagram.com/find.alii/"
+           target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+
+        <a href="https://www.youtube.com/@Brewsbyali"
+           target="_blank" rel="noopener noreferrer">
+          YouTube
+        </a>
+
+        <a href="mailto:hello@findalii.online">
+          Email
+        </a>
+
+      </div>
+
     </section>
+
   </main>
 
+  <!-- FOOTER -->
+
   <footer>
-    <span>© 2026 FIND ALII.</span>
-    <span>Brew better. Think deeper.</span>
+
+    <a class="logo" href="#home">Findalii</a>
+
+    <p>© 2026 Findalii · Specialty Coffee, Kuwait</p>
+
+    <p>BrewsbyAli · Professional Barista</p>
+
   </footer>
+
+  <!-- SCROLL ANIMATION -->
 
   <script>
     (() => {
@@ -486,15 +1232,15 @@
         '(prefers-reduced-motion: reduce)'
       ).matches;
 
-      const revealTargets = document.querySelectorAll(
-        '.intro, .about > div, .knowledge > .eyebrow, .knowledge > h2, .knowledge > p, .topic, .book > div, .journal > .eyebrow, .journal > h2, .journal-card, .contact > *'
+      const targets = document.querySelectorAll(
+        '.hero > div, .about > div, .journey-intro > *, .timeline-item, .philosophy > *, .principle, .work > *, .work-card, .ebook > div, .contact > *'
       );
 
-      revealTargets.forEach((element, index) => {
+      targets.forEach((element, index) => {
         element.classList.add('scroll-reveal');
         element.style.setProperty(
           '--reveal-delay',
-          (index % 3) * 90 + 'ms'
+          `${(index % 3) * 90}ms`
         );
       });
 
@@ -502,7 +1248,7 @@
         reduceMotion ||
         !('IntersectionObserver' in window)
       ) {
-        revealTargets.forEach(element => {
+        targets.forEach(element => {
           element.classList.add('is-visible');
         });
         return;
@@ -518,15 +1264,14 @@
           });
         },
         {
-          threshold: 0.14,
-          rootMargin: '0px 0px -45px 0px'
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
         }
       );
 
-      revealTargets.forEach(element => {
-        observer.observe(element);
-      });
+      targets.forEach(element => observer.observe(element));
     })();
   </script>
+
 </body>
 </html>
