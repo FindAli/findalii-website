@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Alii | Admin</title>
+<style>
+:root{--bg:#f5f1e9;--ink:#29231e;--muted:#81776d;--line:#ded7cc;--accent:#76543d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:22px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;font-size:23px;letter-spacing:2px}
+main{max-width:850px;margin:45px auto;padding:0 20px}
+h1{font-family:Georgia,serif;font-size:36px;font-weight:400;margin:0 0 8px}
+.sub{color:var(--muted);margin-bottom:30px}
+.panel{background:#fffdf9;border:1px solid var(--line);padding:25px;margin-bottom:20px}
+h2{font-family:Georgia,serif;font-size:23px;font-weight:400;margin:0 0 20px}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;color:var(--muted)}
+input,textarea{width:100%;padding:13px;border:1px solid var(--line);background:#fffdf9;font:15px Arial;color:var(--ink);border-radius:2px}
+textarea{min-height:90px;resize:vertical}
+button{background:var(--ink);color:white;border:0;padding:13px 20px;font-size:13px;letter-spacing:.5px;cursor:pointer;margin-top:18px}
+button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5}
+.hidden{display:none}
+.status{font-size:13px;margin-top:14px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{margin:30px auto}h1{font-size:30px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FIND ALII</div>
+  <button id="logout" class="secondary hidden" onclick="logout()">Log out</button>
+</header>
+
+<main>
+  <section id="login">
+    <h1>Welcome back.</h1>
+    <p class="sub">Sign in to manage your website.</p>
+    <div class="panel">
+      <h2>Admin access</h2>
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your admin password">
+      <button onclick="login()">Sign in</button>
+      <p id="loginStatus" class="status"></p>
+    </div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <h1>Website editor.</h1>
+    <p class="sub">Manage the content displayed on findalii.online.</p>
+
+    <div class="panel">
+      <h2>Homepage content</h2>
+      <label>Hero eyebrow</label>
+      <input id="hero_eyebrow">
+      <label>Hero title</label>
+      <input id="hero_title">
+      <label>Hero description</label>
+      <textarea id="hero_description"></textarea>
+      <label>Introduction title</label>
+      <input id="intro_title">
+      <label>Introduction description</label>
+      <textarea id="intro_description"></textarea>
+      <label>About title</label>
+      <input id="about_title">
+      <label>About description</label>
+      <textarea id="about_description"></textarea>
+      <label>Book title</label>
+      <input id="book_title">
+      <label>Book description</label>
+      <textarea id="book_description"></textarea>
+      <label>Contact title</label>
+      <input id="contact_title">
+      <label>Contact email</label>
+      <input id="contact_email" type="email">
+      <label>Instagram URL</label>
+      <input id="instagram_url">
+      <label>YouTube URL</label>
+      <input id="youtube_url">
+      <button onclick="saveContent()">Save changes</button>
+      <p id="saveStatus" class="status"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Media manager</h2>
+      <p class="sub">Upload images for your website.</p>
+      <input id="mediaFile" type="file" accept="image/*">
+      <label>Image description</label>
+      <input id="mediaAlt" placeholder="Describe the image">
+      <button onclick="uploadMedia()">Upload image</button>
+      <p id="mediaStatus" class="status"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+let sessionToken = localStorage.getItem("findalii_admin_session");
+
+async function api(path, options = {}) {
+  const headers = new Headers(options.headers || {});
+  if (sessionToken) headers.set("Authorization", "Bearer " + sessionToken);
+  if (options.body && !(options.body instanceof FormData)) {
+    headers.set("Content-Type", "application/json");
+  }
+  const response = await fetch("/api/" + path, {...options, headers});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+function showDashboard() {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("logout").classList.remove("hidden");
+  loadContent();
+}
+
+async function login() {
+  const status = document.getElementById("loginStatus");
+  status.textContent = "Signing in...";
+  try {
+    const result = await api("login", {
+      method: "POST",
+      body: JSON.stringify({password: document.getElementById("password").value})
+    });
+    sessionToken = result.token;
+    localStorage.setItem("findalii_admin_session", sessionToken);
+    showDashboard();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+async function loadContent() {
+  try {
+    const result = await api("content");
+    const content = result.content || {};
+    Object.keys(content).forEach(key => {
+      const field = document.getElementById(key);
+      if (field) field.value = content[key];
+    });
+  } catch (error) {
+    document.getElementById("saveStatus").textContent =
+      "Could not load content: " + error.message;
+  }
+}
+
+async function saveContent() {
+  const status = document.getElementById("saveStatus");
+  const content = {};
+  document.querySelectorAll("#dashboard input:not([type=file]), #dashboard textarea")
+    .forEach(field => { if (field.id) content[field.id] = field.value; });
+  status.textContent = "Saving...";
+  try {
+    await api("content", {method:"POST", body:JSON.stringify({content})});
+    status.textContent = "Changes saved.";
+  } catch (error) {
+    status.textContent = "Could not save: " + error.message;
+  }
+}
+
+async function uploadMedia() {
+  const file = document.getElementById("mediaFile").files[0];
+  const status = document.getElementById("mediaStatus");
+  if (!file) { status.textContent = "Choose an image first."; return; }
+  const form = new FormData();
+  form.append("file", file);
+  form.append("alt_text", document.getElementById("mediaAlt").value);
+  status.textContent = "Uploading...";
+  try {
+    await api("media", {method:"POST", body:form});
+    status.textContent = "Image uploaded.";
+    document.getElementById("mediaFile").value = "";
+  } catch (error) {
+    status.textContent = "Upload failed: " + error.message;
+  }
+}
+
+async function logout() {
+  try { await api("logout", {method:"POST"}); } catch (error) {}
+  sessionToken = null;
+  localStorage.removeItem("findalii_admin_session");
+  location.reload();
+}
+
+if (sessionToken) showDashboard();
+</script>
+</body>
+</html>
