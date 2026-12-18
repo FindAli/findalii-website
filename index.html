@@ -306,43 +306,24 @@ section { padding:var(--space) var(--side); }
   z-index:-1;
 }
 
-.plant-sketch {
-  width:82%;
-  max-width:460px;
-  overflow:visible;
-}
+/* YOUR PORTRAIT */
 
-.plant-sketch path,
-.plant-sketch ellipse,
-.plant-sketch line {
-  fill:none;
-  stroke:#F5F0E7;
-  stroke-width:2.1;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  stroke-dasharray:800;
-  stroke-dashoffset:800;
-  animation:draw-line 5s ease forwards;
-}
-
-.plant-sketch .leaf {
-  fill:rgba(245,240,231,.08);
-  stroke:#F5F0E7;
-}
-
-.plant-sketch .cherry {
-  fill:#C99A6B;
-  stroke:#F5F0E7;
-  stroke-dasharray:none;
-  animation:cherry-pulse 4s ease-in-out infinite;
-  transform-box:fill-box;
-  transform-origin:center;
+.portrait-photo {
+  display:block;
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  max-height:650px;
+  object-fit:contain;
+  object-position:center bottom;
 }
 
 .portrait-label {
   position:absolute;
   bottom:24px;
   left:24px;
+  z-index:2;
   color:rgba(255,255,255,.72);
   font-size:9px;
   letter-spacing:.16em;
@@ -507,42 +488,26 @@ section { padding:var(--space) var(--side); }
 
 .ebook-cover {
   min-height:520px;
-  padding:45px;
+  padding:25px;
   background:var(--black);
-  color:var(--white);
   display:flex;
-  flex-direction:column;
-  justify-content:space-between;
+  align-items:center;
+  justify-content:center;
   position:relative;
   overflow:hidden;
 }
 
-.ebook-cover::after {
-  content:"M";
-  position:absolute;
-  right:-20px;
-  bottom:-100px;
-  font-family:'Playfair Display',serif;
-  font-size:370px;
-  line-height:1;
-  color:rgba(255,255,255,.045);
-}
+/* YOUR ACTUAL BOOK COVER */
 
-.cover-brand,.cover-bottom {
+.ebook-cover-image {
+  display:block;
   position:relative;
   z-index:1;
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:.13em;
-}
-
-.cover-title {
-  position:relative;
-  z-index:1;
-  font-family:'Playfair Display',serif;
-  font-size:clamp(55px,7vw,90px);
-  line-height:.78;
-  letter-spacing:-.07em;
+  width:100%;
+  height:100%;
+  max-height:650px;
+  object-fit:contain;
+  object-position:center;
 }
 
 .ebook-content h2 { margin-bottom:22px; }
@@ -696,11 +661,6 @@ footer p {
 @keyframes coffee-flow { to { stroke-dashoffset:-34; } }
 @keyframes slow-rotate { to { transform:rotate(360deg); } }
 
-@keyframes cherry-pulse {
-  0%,100% { transform:scale(1); }
-  50% { transform:scale(1.12); }
-}
-
 .scroll-reveal {
   opacity:0;
   transform:translateY(25px);
@@ -722,8 +682,7 @@ footer p {
   }
   .scroll-reveal { opacity:1; transform:none; }
   .coffee-sketch path,.coffee-sketch line,.coffee-sketch ellipse,
-  .coffee-sketch circle,.plant-sketch path,.plant-sketch ellipse,
-  .plant-sketch line { stroke-dashoffset:0; }
+  .coffee-sketch circle { stroke-dashoffset:0; }
 }
 
 /* TABLET */
@@ -765,7 +724,6 @@ footer p {
 
   .logo { font-size:25px; }
 
-  /* Hide desktop navigation and hamburger on phones */
   nav,
   .menu-toggle {
     display:none !important;
@@ -810,7 +768,13 @@ footer p {
     gap:35px;
   }
 
-  .portrait { min-height:390px; }
+  .portrait {
+    min-height:390px;
+  }
+
+  .portrait-photo {
+    max-height:480px;
+  }
 
   .journey-intro {
     flex-direction:column;
@@ -841,10 +805,13 @@ footer p {
 
   .ebook-cover {
     min-height:410px;
-    padding:30px;
+    padding:20px;
   }
 
-  .cover-title { font-size:68px; }
+  .ebook-cover-image {
+    max-height:500px;
+  }
+
   .ebook-price { font-size:43px; }
   .contact-links { gap:18px; }
 
@@ -926,32 +893,12 @@ footer p {
 </section>
 
 <section class="about" id="about">
-  <div class="portrait" aria-label="Hand-drawn coffee plant illustration">
-    <svg class="plant-sketch" viewBox="0 0 440 480" role="img" aria-label="Coffee branch with leaves and coffee cherries">
-      <path d="M215 430 C210 365 220 300 205 230 C195 170 210 105 235 45"/>
-      <path d="M210 300 C155 260 115 220 75 170"/>
-      <path d="M205 245 C265 205 315 170 360 105"/>
-      <path d="M220 350 C275 320 325 290 365 245"/>
-      <path d="M195 195 C145 165 115 125 100 80"/>
-      <path class="leaf" d="M150 260 C95 260 55 225 45 175 C100 175 145 205 150 260Z"/>
-      <path d="M150 260 Q105 215 45 175"/>
-      <path class="leaf" d="M285 205 C285 150 320 105 375 90 C375 145 345 190 285 205Z"/>
-      <path d="M285 205 Q330 140 375 90"/>
-      <path class="leaf" d="M265 330 C290 275 335 250 390 245 C380 300 330 335 265 330Z"/>
-      <path d="M265 330 Q325 280 390 245"/>
-      <path class="leaf" d="M205 160 C155 145 125 110 115 55 C170 70 205 110 205 160Z"/>
-      <path d="M205 160 Q160 105 115 55"/>
-      <path d="M220 275 C245 255 270 250 290 260"/>
-      <circle class="cherry" cx="250" cy="275" r="17"/>
-      <circle class="cherry" cx="278" cy="285" r="17"/>
-      <path d="M210 355 C245 340 265 340 290 350"/>
-      <circle class="cherry" cx="240" cy="365" r="16"/>
-      <circle class="cherry" cx="270" cy="370" r="16"/>
-      <path d="M205 215 C175 195 160 190 140 195"/>
-      <circle class="cherry" cx="170" cy="220" r="14"/>
-      <circle class="cherry" cx="195" cy="230" r="14"/>
-      <path d="M95 200 L130 235 M320 160 L350 115 M305 300 L370 255 M155 100 L195 145"/>
-    </svg>
+  <div class="portrait" aria-label="Portrait of Ali">
+    <img
+      class="portrait-photo"
+      src="4E08865C-CC95-4854-82BC-7AEB7A99DEAE.png"
+      alt="Ali at a café"
+    />
     <span class="portrait-label">Findalii · Coffee &amp; mindset</span>
   </div>
 
@@ -1065,9 +1012,11 @@ footer p {
 
 <section class="ebook" id="ebook">
   <div class="ebook-cover">
-    <div class="cover-brand">Findalii · BrewsbyAli</div>
-    <div class="cover-title">The<br>Barista’s<br>Mindset</div>
-    <div class="cover-bottom">BUILD CONFIDENCE · MASTER SKILLS · GROW</div>
+    <img
+      class="ebook-cover-image"
+      src="BB4875E1-C531-422E-AA24-EC8C8692627B.png"
+      alt="The Barista’s Mindset book cover"
+    />
   </div>
 
   <div class="ebook-content">
