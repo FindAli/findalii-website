@@ -51,12 +51,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1500px;
-      margin: auto;
-    }
-
     /* HEADER */
 
     header {
@@ -75,35 +69,83 @@
     .logo {
       font-size: 25px;
       font-weight: 700;
-      letter-spacing: -0.07em;
+      letter-spacing: -.07em;
       white-space: nowrap;
     }
 
-    .brand-subtitle {
+    .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      position: relative;
+      z-index: 22;
+    }
+
+    .menu-toggle span {
       display: block;
-      font-size: 8px;
-      font-weight: 600;
-      letter-spacing: .12em;
-      margin-top: 1px;
+      width: 17px;
+      height: 1.5px;
+      background: var(--black);
+      transition: transform .25s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-3.75px) rotate(-45deg);
     }
 
     nav {
+      position: absolute;
+      top: calc(100% - 1px);
+      right: var(--side);
+      width: min(270px, 86vw);
+      padding: 13px 20px;
       display: flex;
-      align-items: center;
-      gap: 24px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 35px rgba(23,23,23,.09);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+    }
+
+    nav.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
     nav a {
-      font-size: 11px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
       font-weight: 500;
       transition: color .2s ease;
+    }
+
+    nav a:last-child {
+      border-bottom: 0;
     }
 
     nav a:hover {
       color: var(--indigo);
     }
 
-    /* GENERAL TYPOGRAPHY */
+    /* TYPOGRAPHY */
 
     h1, h2, h3 {
       font-family: 'Playfair Display', serif;
@@ -208,6 +250,8 @@
       gap: 12px;
     }
 
+    /* ANIMATED HERO VISUAL */
+
     .hero-visual {
       min-height: 470px;
       background: var(--black);
@@ -218,17 +262,61 @@
       padding: 25px;
       position: relative;
       overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1;
+      left: 14%;
+      top: 8%;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(39,43,74,.28), 0 0 0 58px rgba(39,43,74,.18);
+      animation: coffee-orbit 18s linear infinite;
+      z-index: -1;
     }
 
     .hero-visual::after {
-      content: "Findalii";
+      content: "F";
       position: absolute;
-      right: -10px;
-      bottom: -35px;
+      left: 50%;
+      top: 43%;
+      transform: translate(-50%,-50%);
       font-family: 'Playfair Display', serif;
-      font-size: clamp(75px, 10vw, 140px);
+      font-size: clamp(190px, 27vw, 330px);
+      line-height: .8;
       letter-spacing: -.08em;
-      opacity: .09;
+      color: var(--indigo);
+      opacity: .9;
+      animation: monogram-breathe 6s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .hero-visual .visual-orbit {
+      position: absolute;
+      width: 54%;
+      aspect-ratio: 1;
+      left: 23%;
+      top: 17%;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      animation: coffee-orbit 12s linear infinite reverse;
+      z-index: -1;
+    }
+
+    .hero-visual .visual-orbit::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      top: 12%;
+      left: 13%;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 0 24px rgba(255,255,255,.6);
     }
 
     .visual-caption {
@@ -249,6 +337,8 @@
       border-top: 1px solid var(--line);
     }
 
+    /* ANIMATED ABOUT VISUAL */
+
     .portrait {
       min-height: 540px;
       background: var(--indigo);
@@ -258,8 +348,71 @@
       align-items: center;
       text-align: center;
       padding: 25px;
-      font-size: 10px;
-      letter-spacing: .12em;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .portrait::before,
+    .portrait::after {
+      content: "";
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .portrait::before {
+      animation: portrait-drift 14s ease-in-out infinite alternate;
+      box-shadow: 0 0 0 30px rgba(255,255,255,.035), 0 0 0 60px rgba(255,255,255,.025);
+    }
+
+    .portrait::after {
+      width: 48%;
+      animation: portrait-drift 10s ease-in-out infinite alternate-reverse;
+      border-color: rgba(255,255,255,.45);
+    }
+
+    .portrait-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(110px, 17vw, 190px);
+      line-height: .8;
+      letter-spacing: -.1em;
+      color: var(--white);
+      opacity: .95;
+      animation: portrait-breathe 6s ease-in-out infinite;
+    }
+
+    .portrait-label {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.72);
+    }
+
+    @keyframes coffee-orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes portrait-drift {
+      from { transform: translate(-5%, 2%) rotate(-12deg) scale(.96); }
+      to { transform: translate(5%, -2%) rotate(12deg) scale(1.04); }
+    }
+
+    @keyframes monogram-breathe {
+      0%, 100% { opacity: .72; transform: translate(-50%,-50%) scale(.96); }
+      50% { opacity: 1; transform: translate(-50%,-50%) scale(1.04); }
+    }
+
+    @keyframes portrait-breathe {
+      0%, 100% { opacity: .72; transform: scale(.96); }
+      50% { opacity: 1; transform: scale(1.04); }
     }
 
     .about h2 {
@@ -667,6 +820,15 @@
         transform: none;
         transition: none;
       }
+
+      .hero-visual::before,
+      .hero-visual::after,
+      .hero-visual .visual-orbit,
+      .portrait::before,
+      .portrait::after,
+      .portrait-mark {
+        animation: none !important;
+      }
     }
 
     /* TABLET */
@@ -706,24 +868,16 @@
       }
 
       header {
-        min-height: auto;
-        padding: 15px 7%;
-        flex-direction: column;
-        gap: 13px;
+        min-height: 70px;
+        padding: 13px 7%;
       }
 
       .logo {
-        font-size: 23px;
+        font-size: 25px;
       }
 
       nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 17px;
-      }
-
-      nav a {
-        font-size: 10px;
+        right: 7%;
       }
 
       .hero {
@@ -820,14 +974,6 @@
     }
 
     @media (max-width: 380px) {
-      nav {
-        gap: 10px 13px;
-      }
-
-      nav a {
-        font-size: 9px;
-      }
-
       .principles {
         grid-template-columns: 1fr;
       }
@@ -844,12 +990,15 @@
 <body>
 
   <header>
-    <a class="logo" href="#home">
-      Findalii
-      <span class="brand-subtitle">BREWSBYALI · PROFESSIONAL BARISTA</span>
-    </a>
+    <a class="logo" href="#home" aria-label="Findalii home">Findalii</a>
 
-    <nav aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open menu"
+      aria-expanded="false" aria-controls="main-navigation">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="main-navigation" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#about">About me</a>
       <a href="#journey">My journey</a>
@@ -882,7 +1031,8 @@
         </div>
       </div>
 
-      <div class="hero-visual">
+      <div class="hero-visual" aria-label="Animated Findalii coffee-inspired visual">
+        <span class="visual-orbit" aria-hidden="true"></span>
         <span class="visual-caption">Professional barista · Coffee educator</span>
       </div>
 
@@ -892,8 +1042,9 @@
 
     <section class="about" id="about">
 
-      <div class="portrait">
-        YOUR PORTRAIT PHOTO
+      <div class="portrait" aria-label="Animated Findalii monogram">
+        <span class="portrait-mark" aria-hidden="true">F</span>
+        <span class="portrait-label">Findalii · Coffee &amp; mindset</span>
       </div>
 
       <div>
@@ -1054,9 +1205,7 @@
             sensory skills and coffee science, for baristas at any level.
           </p>
 
-          <a href="mailto:hello@findalii.online?subject=Barista%20Training">
-            Ask about training →
-          </a>
+          <a href="#contact">Ask about training →</a>
         </article>
 
         <article class="work-card">
@@ -1067,9 +1216,7 @@
             cafés and roasters.
           </p>
 
-          <a href="mailto:hello@findalii.online?subject=Brand%20Collaboration">
-            Start a collaboration →
-          </a>
+          <a href="#contact">Start a collaboration →</a>
         </article>
 
         <article class="work-card">
@@ -1132,10 +1279,7 @@
         </p>
 
         <div class="ebook-actions">
-          <a class="button"
-             href="mailto:hello@findalii.online?subject=The%20Barista%27s%20Mindset%20Ebook">
-            Get instant access
-          </a>
+          <a class="button" href="#contact">Get instant access</a>
         </div>
 
         <div class="inside">
@@ -1182,13 +1326,8 @@
 
       <p class="body-copy">
         Training, a collaboration, or a question about the ebook.
-        Get in touch.
+        Get in touch through Instagram or YouTube.
       </p>
-
-      <a class="button"
-         href="mailto:hello@findalii.online">
-        Send an email
-      </a>
 
       <div class="contact-links">
 
@@ -1200,10 +1339,6 @@
         <a href="https://www.youtube.com/@Brewsbyali"
            target="_blank" rel="noopener noreferrer">
           YouTube
-        </a>
-
-        <a href="mailto:hello@findalii.online">
-          Email
         </a>
 
       </div>
@@ -1224,10 +1359,47 @@
 
   </footer>
 
-  <!-- SCROLL ANIMATION -->
+  <!-- MENU AND SCROLL ANIMATIONS -->
 
   <script>
     (() => {
+      const menuButton = document.querySelector('.menu-toggle');
+      const navigation = document.querySelector('#main-navigation');
+
+      const closeMenu = () => {
+        navigation.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open menu');
+      };
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+
+        navigation.classList.toggle('is-open', !isOpen);
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        menuButton.setAttribute(
+          'aria-label',
+          isOpen ? 'Open menu' : 'Close menu'
+        );
+      });
+
+      navigation.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', event => {
+        if (
+          !navigation.contains(event.target) &&
+          !menuButton.contains(event.target)
+        ) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMenu();
+      });
+
       const reduceMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
       ).matches;
