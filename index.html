@@ -14,20 +14,16 @@
 
   <style>
     :root {
-      --white: #FFFFFF;
+      --white: #fff;
       --black: #171717;
       --indigo: #272B4A;
-      --muted: #777777;
+      --muted: #777;
       --line: rgba(23,23,23,.15);
-      --space: 100px;
+      --space: 110px;
       --side: 8%;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -42,19 +38,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* HEADER */
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
 
     header {
-      min-height: 78px;
+      min-height: 86px;
       padding: 18px var(--side);
       display: flex;
       align-items: center;
@@ -67,15 +55,15 @@
     }
 
     .logo {
-      font-size: 25px;
+      font-size: 37px;
       font-weight: 700;
-      letter-spacing: -.07em;
+      letter-spacing: -.075em;
       white-space: nowrap;
     }
 
     .menu-toggle {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--line);
       background: var(--white);
       display: flex;
@@ -90,7 +78,7 @@
 
     .menu-toggle span {
       display: block;
-      width: 17px;
+      width: 18px;
       height: 1.5px;
       background: var(--black);
       transition: transform .25s ease;
@@ -112,15 +100,13 @@
       padding: 13px 20px;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      gap: 0;
       background: var(--white);
       border: 1px solid var(--line);
       box-shadow: 0 18px 35px rgba(23,23,23,.09);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-8px);
-      transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+      transition: .22s ease;
     }
 
     nav.is-open {
@@ -134,18 +120,10 @@
       border-bottom: 1px solid var(--line);
       font-size: 12px;
       font-weight: 500;
-      transition: color .2s ease;
     }
 
-    nav a:last-child {
-      border-bottom: 0;
-    }
-
-    nav a:hover {
-      color: var(--indigo);
-    }
-
-    /* TYPOGRAPHY */
+    nav a:last-child { border-bottom: 0; }
+    nav a:hover { color: var(--indigo); }
 
     h1, h2, h3 {
       font-family: 'Playfair Display', serif;
@@ -153,56 +131,59 @@
     }
 
     h1 {
-      font-size: clamp(64px, 10vw, 138px);
-      line-height: .8;
-      letter-spacing: -.07em;
+      font-size: clamp(64px, 8.5vw, 126px);
+      line-height: .82;
+      letter-spacing: -.075em;
     }
 
     h2 {
-      font-size: clamp(43px, 6vw, 78px);
-      line-height: .85;
+      font-size: clamp(43px, 5.5vw, 76px);
+      line-height: .88;
       letter-spacing: -.07em;
     }
 
     h3 {
       font-size: 27px;
-      line-height: .95;
+      line-height: .98;
       letter-spacing: -.05em;
     }
 
     .eyebrow {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: .13em;
+      letter-spacing: .14em;
       text-transform: uppercase;
       margin-bottom: 22px;
+    }
+
+    .brand-line {
+      font-size: 16px;
+      letter-spacing: .12em;
+      color: var(--indigo);
+      margin-bottom: 18px;
     }
 
     .body-copy {
       max-width: 590px;
       font-size: 14px;
-      line-height: 1.8;
+      line-height: 1.85;
       color: var(--muted);
     }
 
-    section {
-      padding: var(--space) var(--side);
-    }
-
-    /* BUTTONS */
+    section { padding: var(--space) var(--side); }
 
     .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 23px;
+      padding: 15px 25px;
       margin-top: 27px;
       background: var(--indigo);
       color: var(--white);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: .04em;
-      transition: background .25s ease, transform .25s ease;
+      transition: .25s ease;
     }
 
     .button:hover {
@@ -224,23 +205,24 @@
     /* HERO */
 
     .hero {
-      min-height: 710px;
-      padding: 105px var(--side);
+      max-width: 1800px;
+      min-height: 760px;
+      margin: auto;
+      padding-top: 115px;
+      padding-bottom: 115px;
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: 1.12fr .88fr;
       align-items: center;
-      gap: 55px;
+      gap: 65px;
     }
 
-    .hero h1 {
-      max-width: 850px;
-    }
+    .hero h1 { max-width: 900px; }
 
     .hero-description {
-      max-width: 470px;
-      margin-top: 28px;
-      font-size: 15px;
-      line-height: 1.75;
+      max-width: 490px;
+      margin-top: 30px;
+      font-size: 16px;
+      line-height: 1.8;
       color: var(--muted);
     }
 
@@ -250,16 +232,16 @@
       gap: 12px;
     }
 
-    /* ANIMATED HERO VISUAL */
+    /* ESPRESSO SKETCH */
 
     .hero-visual {
-      min-height: 470px;
+      min-height: 530px;
       background: var(--black);
       color: var(--white);
       display: flex;
       align-items: flex-end;
       justify-content: flex-start;
-      padding: 25px;
+      padding: 28px;
       position: relative;
       overflow: hidden;
       isolation: isolate;
@@ -268,62 +250,66 @@
     .hero-visual::before {
       content: "";
       position: absolute;
-      width: 72%;
+      width: 75%;
       aspect-ratio: 1;
-      left: 14%;
+      left: 12%;
       top: 8%;
-      border: 1px solid rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.15);
       border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(39,43,74,.28), 0 0 0 58px rgba(39,43,74,.18);
-      animation: coffee-orbit 18s linear infinite;
+      box-shadow: 0 0 0 35px rgba(39,43,74,.25),
+                  0 0 0 70px rgba(39,43,74,.15);
+      animation: slow-rotate 35s linear infinite;
       z-index: -1;
     }
 
-    .hero-visual::after {
-      content: "F";
+    .coffee-sketch {
       position: absolute;
-      left: 50%;
-      top: 43%;
-      transform: translate(-50%,-50%);
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(190px, 27vw, 330px);
-      line-height: .8;
-      letter-spacing: -.08em;
-      color: var(--indigo);
-      opacity: .9;
-      animation: monogram-breathe 6s ease-in-out infinite;
-      z-index: -1;
+      width: 88%;
+      max-width: 570px;
+      left: 6%;
+      top: 10%;
+      overflow: visible;
     }
 
-    .hero-visual .visual-orbit {
-      position: absolute;
-      width: 54%;
-      aspect-ratio: 1;
-      left: 23%;
-      top: 17%;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 50%;
-      animation: coffee-orbit 12s linear infinite reverse;
-      z-index: -1;
+    .coffee-sketch path,
+    .coffee-sketch line,
+    .coffee-sketch ellipse,
+    .coffee-sketch circle {
+      fill: none;
+      stroke: #F5F0E7;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: draw-line 4s ease forwards;
     }
 
-    .hero-visual .visual-orbit::after {
-      content: "";
-      position: absolute;
-      width: 13px;
-      height: 13px;
-      top: 12%;
-      left: 13%;
-      border-radius: 50%;
-      background: var(--white);
-      box-shadow: 0 0 24px rgba(255,255,255,.6);
+    .coffee-sketch .detail {
+      stroke: #B9BBD0;
+      stroke-width: 1.5;
+      animation-delay: .8s;
+    }
+
+    .coffee-sketch .coffee-flow {
+      stroke: #C99A6B;
+      stroke-width: 3;
+      stroke-dasharray: 8 9;
+      animation: coffee-flow 2.2s linear infinite;
+    }
+
+    .coffee-sketch .cup-coffee {
+      fill: #C99A6B;
+      stroke: #C99A6B;
+      stroke-dasharray: none;
+      opacity: .8;
     }
 
     .visual-caption {
       position: relative;
       z-index: 1;
       font-size: 10px;
-      letter-spacing: .12em;
+      letter-spacing: .15em;
       text-transform: uppercase;
     }
 
@@ -333,95 +319,80 @@
       display: grid;
       grid-template-columns: .9fr 1.1fr;
       align-items: center;
-      gap: 75px;
+      gap: 80px;
       border-top: 1px solid var(--line);
     }
 
-    /* ANIMATED ABOUT VISUAL */
-
     .portrait {
-      min-height: 540px;
+      min-height: 550px;
       background: var(--indigo);
-      color: var(--white);
       display: flex;
       justify-content: center;
       align-items: center;
-      text-align: center;
       padding: 25px;
       position: relative;
       overflow: hidden;
       isolation: isolate;
     }
 
-    .portrait::before,
-    .portrait::after {
+    .portrait::before {
       content: "";
       position: absolute;
-      width: 72%;
+      width: 75%;
       aspect-ratio: 1;
-      border: 1px solid rgba(255,255,255,.25);
+      border: 1px solid rgba(255,255,255,.2);
       border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+                  0 0 0 70px rgba(255,255,255,.025);
+      animation: slow-rotate 40s linear infinite reverse;
       z-index: -1;
     }
 
-    .portrait::before {
-      animation: portrait-drift 14s ease-in-out infinite alternate;
-      box-shadow: 0 0 0 30px rgba(255,255,255,.035), 0 0 0 60px rgba(255,255,255,.025);
+    .plant-sketch {
+      width: 82%;
+      max-width: 460px;
+      overflow: visible;
     }
 
-    .portrait::after {
-      width: 48%;
-      animation: portrait-drift 10s ease-in-out infinite alternate-reverse;
-      border-color: rgba(255,255,255,.45);
+    .plant-sketch path,
+    .plant-sketch ellipse,
+    .plant-sketch line {
+      fill: none;
+      stroke: #F5F0E7;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800;
+      animation: draw-line 5s ease forwards;
     }
 
-    .portrait-mark {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(110px, 17vw, 190px);
-      line-height: .8;
-      letter-spacing: -.1em;
-      color: var(--white);
-      opacity: .95;
-      animation: portrait-breathe 6s ease-in-out infinite;
+    .plant-sketch .leaf {
+      fill: rgba(245,240,231,.08);
+      stroke: #F5F0E7;
+    }
+
+    .plant-sketch .cherry {
+      fill: #C99A6B;
+      stroke: #F5F0E7;
+      stroke-dasharray: none;
+      animation: cherry-pulse 4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
     .portrait-label {
       position: absolute;
       bottom: 24px;
       left: 24px;
+      color: rgba(255,255,255,.72);
       font-size: 9px;
       letter-spacing: .16em;
       text-transform: uppercase;
-      color: rgba(255,255,255,.72);
     }
 
-    @keyframes coffee-orbit {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes portrait-drift {
-      from { transform: translate(-5%, 2%) rotate(-12deg) scale(.96); }
-      to { transform: translate(5%, -2%) rotate(12deg) scale(1.04); }
-    }
-
-    @keyframes monogram-breathe {
-      0%, 100% { opacity: .72; transform: translate(-50%,-50%) scale(.96); }
-      50% { opacity: 1; transform: translate(-50%,-50%) scale(1.04); }
-    }
-
-    @keyframes portrait-breathe {
-      0%, 100% { opacity: .72; transform: scale(.96); }
-      50% { opacity: 1; transform: scale(1.04); }
-    }
-
-    .about h2 {
-      margin-bottom: 28px;
-    }
-
-    .about .body-copy + .body-copy {
-      margin-top: 16px;
-    }
+    .about h2 { margin-bottom: 28px; }
+    .about .body-copy + .body-copy { margin-top: 16px; }
 
     .social-handle {
       margin-top: 24px;
@@ -429,9 +400,7 @@
       font-weight: 600;
     }
 
-    .social-handle a {
-      color: var(--indigo);
-    }
+    .social-handle a { color: var(--indigo); }
 
     /* JOURNEY */
 
@@ -448,9 +417,7 @@
       margin-bottom: 65px;
     }
 
-    .journey h2 {
-      max-width: 750px;
-    }
+    .journey h2 { max-width: 750px; }
 
     .journey-intro .body-copy {
       max-width: 300px;
@@ -475,9 +442,7 @@
       margin-bottom: 25px;
     }
 
-    .timeline-item h3 {
-      margin-bottom: 12px;
-    }
+    .timeline-item h3 { margin-bottom: 12px; }
 
     .timeline-location {
       color: rgba(255,255,255,.55);
@@ -485,9 +450,7 @@
       margin-bottom: 20px;
     }
 
-    .timeline-item ul {
-      list-style: none;
-    }
+    .timeline-item ul { list-style: none; }
 
     .timeline-item li {
       font-size: 12px;
@@ -497,18 +460,14 @@
 
     /* PHILOSOPHY */
 
-    .philosophy {
-      text-align: center;
-    }
+    .philosophy { text-align: center; }
 
     .philosophy h2 {
       max-width: 1050px;
       margin: 0 auto;
     }
 
-    .philosophy .body-copy {
-      margin: 25px auto 0;
-    }
+    .philosophy .body-copy { margin: 25px auto 0; }
 
     .principles {
       display: grid;
@@ -544,9 +503,7 @@
       color: var(--white);
     }
 
-    .work h2 {
-      max-width: 750px;
-    }
+    .work h2 { max-width: 750px; }
 
     .work .body-copy {
       color: rgba(255,255,255,.7);
@@ -565,9 +522,7 @@
       border-top: 1px solid rgba(255,255,255,.45);
     }
 
-    .work-card h3 {
-      margin-bottom: 17px;
-    }
+    .work-card h3 { margin-bottom: 17px; }
 
     .work-card p {
       font-size: 13px;
@@ -581,10 +536,6 @@
       padding-bottom: 5px;
       border-bottom: 1px solid rgba(255,255,255,.65);
       font-size: 11px;
-    }
-
-    .work-card a:hover {
-      border-color: var(--white);
     }
 
     /* EBOOK */
@@ -619,8 +570,7 @@
       color: rgba(255,255,255,.045);
     }
 
-    .cover-brand,
-    .cover-bottom {
+    .cover-brand, .cover-bottom {
       position: relative;
       z-index: 1;
       font-size: 10px;
@@ -637,9 +587,7 @@
       letter-spacing: -.07em;
     }
 
-    .ebook-content h2 {
-      margin-bottom: 22px;
-    }
+    .ebook-content h2 { margin-bottom: 22px; }
 
     .ebook-price {
       font-family: 'Playfair Display', serif;
@@ -660,9 +608,7 @@
       gap: 12px;
     }
 
-    .inside {
-      margin-top: 45px;
-    }
+    .inside { margin-top: 45px; }
 
     .inside h3 {
       font-size: 22px;
@@ -695,18 +641,14 @@
       font-size: 11px;
     }
 
-    .for-who {
-      margin-top: 35px;
-    }
+    .for-who { margin-top: 35px; }
 
     .for-who h3 {
       font-size: 22px;
       margin-bottom: 15px;
     }
 
-    .for-who ul {
-      list-style: none;
-    }
+    .for-who ul { list-style: none; }
 
     .for-who li {
       font-size: 12px;
@@ -758,9 +700,7 @@
       padding-bottom: 5px;
     }
 
-    .contact-links a:hover {
-      color: #AEB2D0;
-    }
+    .contact-links a:hover { color: #AEB2D0; }
 
     .contact .button {
       background: var(--white);
@@ -785,23 +725,37 @@
       gap: 20px;
     }
 
-    footer .logo {
-      font-size: 20px;
-    }
+    footer .logo { font-size: 25px; }
 
     footer p {
       font-size: 10px;
       color: rgba(255,255,255,.55);
     }
 
-    /* SCROLL REVEAL */
+    /* ANIMATIONS */
+
+    @keyframes draw-line {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes coffee-flow {
+      to { stroke-dashoffset: -34; }
+    }
+
+    @keyframes slow-rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cherry-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
 
     .scroll-reveal {
       opacity: 0;
       transform: translateY(25px);
-      transition:
-        opacity 700ms ease,
-        transform 700ms cubic-bezier(.2,.7,.2,1);
+      transition: opacity 700ms ease,
+                  transform 700ms cubic-bezier(.2,.7,.2,1);
       transition-delay: var(--reveal-delay, 0ms);
     }
 
@@ -811,23 +765,27 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
 
       .scroll-reveal {
         opacity: 1;
         transform: none;
-        transition: none;
       }
 
-      .hero-visual::before,
-      .hero-visual::after,
-      .hero-visual .visual-orbit,
-      .portrait::before,
-      .portrait::after,
-      .portrait-mark {
-        animation: none !important;
+      .coffee-sketch path,
+      .coffee-sketch line,
+      .coffee-sketch ellipse,
+      .coffee-sketch circle,
+      .plant-sketch path,
+      .plant-sketch ellipse,
+      .plant-sketch line {
+        stroke-dashoffset: 0;
       }
     }
 
@@ -839,24 +797,24 @@
         --side: 6%;
       }
 
+      .logo { font-size: 32px; }
+
       .hero {
-        grid-template-columns: 1fr .8fr;
-        gap: 30px;
+        grid-template-columns: 1fr .85fr;
+        gap: 35px;
+        min-height: 650px;
       }
 
-      .about,
-      .ebook {
-        gap: 40px;
-      }
+      .hero-visual { min-height: 430px; }
+
+      .about, .ebook { gap: 40px; }
 
       .timeline {
         grid-template-columns: repeat(2, 1fr);
         row-gap: 40px;
       }
 
-      .principles {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .principles { grid-template-columns: repeat(2, 1fr); }
     }
 
     /* MOBILE */
@@ -872,20 +830,21 @@
         padding: 13px 7%;
       }
 
-      .logo {
-        font-size: 25px;
-      }
+      .logo { font-size: 25px; }
 
-      nav {
-        right: 7%;
-      }
+      nav { right: 7%; }
 
       .hero {
         min-height: auto;
-        padding-top: 90px;
+        padding-top: 85px;
         padding-bottom: 65px;
         grid-template-columns: 1fr;
         gap: 38px;
+      }
+
+      .brand-line {
+        font-size: 12px;
+        margin-bottom: 14px;
       }
 
       h1 {
@@ -900,23 +859,22 @@
         letter-spacing: -.066em;
       }
 
-      .hero-description {
-        font-size: 14px;
+      .hero-description { font-size: 14px; }
+
+      .hero-visual { min-height: 340px; }
+
+      .coffee-sketch {
+        width: 96%;
+        left: 2%;
+        top: 9%;
       }
 
-      .hero-visual {
-        min-height: 330px;
-      }
-
-      .about,
-      .ebook {
+      .about, .ebook {
         grid-template-columns: 1fr;
         gap: 35px;
       }
 
-      .portrait {
-        min-height: 390px;
-      }
+      .portrait { min-height: 390px; }
 
       .journey-intro {
         flex-direction: column;
@@ -929,9 +887,7 @@
         gap: 35px;
       }
 
-      .timeline-year {
-        margin-bottom: 16px;
-      }
+      .timeline-year { margin-bottom: 16px; }
 
       .principles {
         grid-template-columns: 1fr 1fr;
@@ -939,9 +895,7 @@
         margin-top: 45px;
       }
 
-      .principle span {
-        font-size: 25px;
-      }
+      .principle span { font-size: 25px; }
 
       .work-grid {
         grid-template-columns: 1fr;
@@ -954,17 +908,9 @@
         padding: 30px;
       }
 
-      .cover-title {
-        font-size: 68px;
-      }
-
-      .ebook-price {
-        font-size: 43px;
-      }
-
-      .contact-links {
-        gap: 18px;
-      }
+      .cover-title { font-size: 68px; }
+      .ebook-price { font-size: 43px; }
+      .contact-links { gap: 18px; }
 
       footer {
         flex-direction: column;
@@ -974,12 +920,9 @@
     }
 
     @media (max-width: 380px) {
-      .principles {
-        grid-template-columns: 1fr;
-      }
+      .principles { grid-template-columns: 1fr; }
 
-      .hero-actions,
-      .ebook-actions {
+      .hero-actions, .ebook-actions {
         flex-direction: column;
         align-items: flex-start;
       }
@@ -1013,9 +956,8 @@
     <!-- HERO -->
 
     <section class="hero" id="home">
-
       <div>
-        <div class="eyebrow">Findalii · BrewsbyAli</div>
+        <div class="eyebrow brand-line">Findalii · BrewsbyAli</div>
         <div class="eyebrow">Professional barista</div>
 
         <h1>Skill gets you in.<br>Mindset takes you further.</h1>
@@ -1031,25 +973,89 @@
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="Animated Findalii coffee-inspired visual">
-        <span class="visual-orbit" aria-hidden="true"></span>
-        <span class="visual-caption">Professional barista · Coffee educator</span>
-      </div>
+      <div class="hero-visual" aria-label="Animated hand-drawn espresso illustration">
+        <svg class="coffee-sketch" viewBox="0 0 520 460" role="img" aria-label="Hand-drawn espresso portafilter pouring coffee into a cup">
+          <!-- Portafilter body -->
+          <path d="M100 95 L290 95 Q310 95 310 115 L310 160 Q310 180 290 180 L100 180 Q80 180 80 160 L80 115 Q80 95 100 95Z"/>
+          <path d="M105 180 L105 205 Q105 220 125 220 L265 220 Q285 220 285 205 L285 180"/>
+          <path d="M150 95 L150 65 Q150 45 170 45 L235 45 Q255 45 255 65 L255 95"/>
+          <path d="M180 45 L180 25 L225 25 L225 45"/>
+          <path d="M195 220 L195 255"/>
+          <path d="M195 255 L210 270"/>
+          <path d="M195 255 L180 270"/>
 
+          <!-- Handle -->
+          <path d="M310 125 L370 125 Q385 125 395 140 L440 195 Q450 210 435 220 L420 230 Q405 238 395 222 L350 170 L310 170"/>
+
+          <!-- Metal details -->
+          <path class="detail" d="M100 112 L290 112 M100 160 L290 160"/>
+          <path class="detail" d="M125 125 L265 125 M125 145 L265 145"/>
+          <circle class="detail" cx="125" cy="95" r="5"/>
+          <circle class="detail" cx="265" cy="95" r="5"/>
+
+          <!-- Coffee stream -->
+          <path class="coffee-flow" d="M195 275 C190 300 205 315 195 340 C190 355 200 365 195 380"/>
+
+          <!-- Cup -->
+          <path d="M115 365 L275 365 L260 425 Q255 440 240 440 L150 440 Q135 440 130 425 Z"/>
+          <path d="M275 380 L310 380 Q340 380 335 405 Q330 430 265 420"/>
+          <path d="M135 385 L265 385"/>
+          <path class="cup-coffee" d="M135 370 L270 370 L265 385 L140 385 Z"/>
+          <path class="detail" d="M150 410 Q195 420 245 410"/>
+
+          <!-- Steam -->
+          <path class="detail" d="M150 340 Q135 320 150 300 Q165 280 150 265"/>
+          <path class="detail" d="M235 340 Q220 320 235 300 Q250 280 235 265"/>
+
+          <!-- Small coffee bean -->
+          <ellipse class="detail" cx="390" cy="315" rx="17" ry="25" transform="rotate(35 390 315)"/>
+          <path class="detail" d="M378 295 Q400 315 402 335"/>
+        </svg>
+
+        <span class="visual-caption">Coffee is a craft · Learn every detail</span>
+      </div>
     </section>
 
-    <!-- ABOUT ME -->
+    <!-- ABOUT -->
 
     <section class="about" id="about">
+      <div class="portrait" aria-label="Hand-drawn coffee plant illustration">
+        <svg class="plant-sketch" viewBox="0 0 440 480" role="img" aria-label="Coffee branch with leaves and coffee cherries">
+          <path d="M215 430 C210 365 220 300 205 230 C195 170 210 105 235 45"/>
+          <path d="M210 300 C155 260 115 220 75 170"/>
+          <path d="M205 245 C265 205 315 170 360 105"/>
+          <path d="M220 350 C275 320 325 290 365 245"/>
+          <path d="M195 195 C145 165 115 125 100 80"/>
 
-      <div class="portrait" aria-label="Animated Findalii monogram">
-        <span class="portrait-mark" aria-hidden="true">F</span>
+          <!-- Leaves -->
+          <path class="leaf" d="M150 260 C95 260 55 225 45 175 C100 175 145 205 150 260Z"/>
+          <path d="M150 260 Q105 215 45 175"/>
+          <path class="leaf" d="M285 205 C285 150 320 105 375 90 C375 145 345 190 285 205Z"/>
+          <path d="M285 205 Q330 140 375 90"/>
+          <path class="leaf" d="M265 330 C290 275 335 250 390 245 C380 300 330 335 265 330Z"/>
+          <path d="M265 330 Q325 280 390 245"/>
+          <path class="leaf" d="M205 160 C155 145 125 110 115 55 C170 70 205 110 205 160Z"/>
+          <path d="M205 160 Q160 105 115 55"/>
+
+          <!-- Cherries -->
+          <path d="M220 275 C245 255 270 250 290 260"/>
+          <circle class="cherry" cx="250" cy="275" r="17"/>
+          <circle class="cherry" cx="278" cy="285" r="17"/>
+          <path d="M210 355 C245 340 265 340 290 350"/>
+          <circle class="cherry" cx="240" cy="365" r="16"/>
+          <circle class="cherry" cx="270" cy="370" r="16"/>
+          <path d="M205 215 C175 195 160 190 140 195"/>
+          <circle class="cherry" cx="170" cy="220" r="14"/>
+          <circle class="cherry" cx="195" cy="230" r="14"/>
+
+          <!-- Leaf veins -->
+          <path d="M95 200 L130 235 M320 160 L350 115 M305 300 L370 255 M155 100 L195 145"/>
+        </svg>
         <span class="portrait-label">Findalii · Coffee &amp; mindset</span>
       </div>
 
       <div>
         <div class="eyebrow">About me</div>
-
         <h2>My name is Uwimana Ally.</h2>
 
         <p class="body-copy">
@@ -1077,15 +1083,12 @@
           <a href="https://www.instagram.com/find.alii/"
              target="_blank" rel="noopener noreferrer">@find.alii</a>
         </div>
-
       </div>
-
     </section>
 
     <!-- JOURNEY -->
 
     <section class="journey" id="journey">
-
       <div class="journey-intro">
         <div>
           <div class="eyebrow">My journey</div>
@@ -1099,7 +1102,6 @@
       </div>
 
       <div class="timeline">
-
         <article class="timeline-item">
           <div class="timeline-year">2019</div>
           <h3>Soren Specialty Coffee</h3>
@@ -1139,25 +1141,17 @@
             <li>Social media manager</li>
           </ul>
         </article>
-
       </div>
-
     </section>
 
     <!-- PHILOSOPHY -->
 
     <section class="philosophy">
-
       <div class="eyebrow">My philosophy</div>
-
       <h2>Skill gets you behind the bar. Mindset keeps you there and takes you further.</h2>
-
-      <p class="body-copy">
-        I teach both, starting from the fundamentals.
-      </p>
+      <p class="body-copy">I teach both, starting from the fundamentals.</p>
 
       <div class="principles">
-
         <div class="principle">
           <span>Skill is the key.</span>
           <p>Build the fundamentals and keep improving your technique.</p>
@@ -1177,93 +1171,64 @@
           <span>Espresso builds confidence.</span>
           <p>Learn to dial in with purpose and consistency.</p>
         </div>
-
       </div>
-
     </section>
 
-    <!-- MY WORK -->
+    <!-- WORK -->
 
     <section class="work" id="work">
-
       <div class="eyebrow">My work</div>
-
       <h2>Training, partnerships and free lessons.</h2>
-
       <p class="body-copy">
         For people who love coffee and want to understand
         more about the craft.
       </p>
 
       <div class="work-grid">
-
         <article class="work-card">
           <h3>Barista training</h3>
-
           <p>
             Espresso and dial-in, manual brewing and extraction,
             sensory skills and coffee science, for baristas at any level.
           </p>
-
           <a href="#contact">Ask about training →</a>
         </article>
 
         <article class="work-card">
           <h3>Brand collaborations</h3>
-
           <p>
             Content and education partnerships with coffee brands,
             cafés and roasters.
           </p>
-
           <a href="#contact">Start a collaboration →</a>
         </article>
 
         <article class="work-card">
           <h3>Free lessons</h3>
-
           <p>
             Short coffee lessons and behind-the-bar work,
             shared through my social media channels.
           </p>
-
           <a href="https://www.instagram.com/find.alii/"
-             target="_blank" rel="noopener noreferrer">
-            Instagram →
-          </a>
+             target="_blank" rel="noopener noreferrer">Instagram →</a>
           <br>
           <a href="https://www.youtube.com/@Brewsbyali"
-             target="_blank" rel="noopener noreferrer">
-            YouTube →
-          </a>
+             target="_blank" rel="noopener noreferrer">YouTube →</a>
         </article>
-
       </div>
-
     </section>
 
     <!-- EBOOK -->
 
     <section class="ebook" id="ebook">
-
       <div class="ebook-cover">
-
         <div class="cover-brand">Findalii · BrewsbyAli</div>
-
-        <div class="cover-title">
-          The<br>Barista’s<br>Mindset
-        </div>
-
-        <div class="cover-bottom">
-          BUILD CONFIDENCE · MASTER SKILLS · GROW
-        </div>
-
+        <div class="cover-title">The<br>Barista’s<br>Mindset</div>
+        <div class="cover-bottom">BUILD CONFIDENCE · MASTER SKILLS · GROW</div>
       </div>
 
       <div class="ebook-content">
-
         <div class="eyebrow">The ebook</div>
-
         <h2>Build confidence.<br>Master skills.<br>Grow your career.</h2>
 
         <p class="body-copy">
@@ -1273,10 +1238,7 @@
         </p>
 
         <div class="ebook-price">$19.95</div>
-
-        <p class="ebook-note">
-          Instant PDF access. Physical copies coming soon.
-        </p>
+        <p class="ebook-note">Instant PDF access. Physical copies coming soon.</p>
 
         <div class="ebook-actions">
           <a class="button" href="#contact">Get instant access</a>
@@ -1284,44 +1246,32 @@
 
         <div class="inside">
           <h3>Inside the ebook</h3>
-
           <ol class="chapter-list">
             <li>Skill Is the Key</li>
             <li>The Mindset of a Professional Barista</li>
             <li>Understanding Coffee (The Foundation)</li>
             <li>Espresso: The Confidence Machine</li>
           </ol>
-
-          <p class="more-inside">
-            And more inside the full PDF.
-          </p>
+          <p class="more-inside">And more inside the full PDF.</p>
         </div>
 
         <div class="for-who">
           <h3>Who it’s for</h3>
-
           <ul>
             <li>Baristas who feel like “just a barista”</li>
             <li>People who panic during rushes and want mental strategies</li>
             <li>Coffee lovers who want to understand extraction</li>
             <li>Anyone aiming for a specialty café or head barista role</li>
           </ul>
-
-          <p class="not-for">
-            Not for people who only want drink recipes.
-          </p>
+          <p class="not-for">Not for people who only want drink recipes.</p>
         </div>
-
       </div>
-
     </section>
 
     <!-- CONTACT -->
 
     <section class="contact" id="contact">
-
       <div class="eyebrow">Contact</div>
-
       <h2>Let's build something around coffee.</h2>
 
       <p class="body-copy">
@@ -1330,36 +1280,20 @@
       </p>
 
       <div class="contact-links">
-
         <a href="https://www.instagram.com/find.alii/"
-           target="_blank" rel="noopener noreferrer">
-          Instagram
-        </a>
-
+           target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://www.youtube.com/@Brewsbyali"
-           target="_blank" rel="noopener noreferrer">
-          YouTube
-        </a>
-
+           target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
-
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-
   <footer>
-
     <a class="logo" href="#home">Findalii</a>
-
     <p>© 2026 Findalii · Specialty Coffee, Kuwait</p>
-
     <p>BrewsbyAli · Professional Barista</p>
-
   </footer>
-
-  <!-- MENU AND SCROLL ANIMATIONS -->
 
   <script>
     (() => {
@@ -1374,13 +1308,9 @@
 
       menuButton.addEventListener('click', () => {
         const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-
         navigation.classList.toggle('is-open', !isOpen);
         menuButton.setAttribute('aria-expanded', String(!isOpen));
-        menuButton.setAttribute(
-          'aria-label',
-          isOpen ? 'Open menu' : 'Close menu'
-        );
+        menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
       });
 
       navigation.querySelectorAll('a').forEach(link => {
@@ -1388,10 +1318,7 @@
       });
 
       document.addEventListener('click', event => {
-        if (
-          !navigation.contains(event.target) &&
-          !menuButton.contains(event.target)
-        ) {
+        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
           closeMenu();
         }
       });
@@ -1410,36 +1337,25 @@
 
       targets.forEach((element, index) => {
         element.classList.add('scroll-reveal');
-        element.style.setProperty(
-          '--reveal-delay',
-          `${(index % 3) * 90}ms`
-        );
+        element.style.setProperty('--reveal-delay', `${(index % 3) * 90}ms`);
       });
 
-      if (
-        reduceMotion ||
-        !('IntersectionObserver' in window)
-      ) {
-        targets.forEach(element => {
-          element.classList.add('is-visible');
-        });
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        targets.forEach(element => element.classList.add('is-visible'));
         return;
       }
 
-      const observer = new IntersectionObserver(
-        (entries, currentObserver) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              currentObserver.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
-        }
-      );
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
 
       targets.forEach(element => observer.observe(element));
     })();
