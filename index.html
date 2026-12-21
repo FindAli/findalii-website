@@ -1,16 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F5F0E8">
-
 <meta name="description" content="Findalii — Specialty coffee education, barista development and the Barista Mindset ebook by Uwimana Ally.">
 <meta property="og:title" content="Findalii — Coffee Education & Barista Development">
 <meta property="og:description" content="Understand coffee. Build your craft. Grow with purpose.">
 <meta property="og:type" content="website">
-
 <title>Findalii — Coffee Education & Barista Development</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,11 +27,7 @@
   --section:105px;
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 html{
   scroll-behavior:smooth;
@@ -52,19 +45,9 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-img{
-  display:block;
-  max-width:100%;
-}
-
-button,a{
-  -webkit-tap-highlight-color:transparent;
-}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
 
 h1,h2,h3{
   font-family:'Playfair Display',serif;
@@ -119,9 +102,7 @@ section{
   transition:background .2s ease,color .2s ease;
 }
 
-.button:hover{
-  background:var(--deep-red);
-}
+.button:hover{background:var(--deep-red)}
 
 .button-light{
   background:transparent;
@@ -181,9 +162,7 @@ nav a{
   transition:color .2s ease;
 }
 
-nav a:hover{
-  color:var(--red);
-}
+nav a:hover{color:var(--red)}
 
 nav .nav-cta{
   padding:11px 17px;
@@ -227,9 +206,7 @@ nav .nav-cta{
   text-wrap:balance;
 }
 
-.hero h1 span{
-  color:var(--red);
-}
+.hero h1 span{color:var(--red)}
 
 .hero-description{
   max-width:430px;
@@ -276,7 +253,6 @@ nav .nav-cta{
   background:transparent;
   border:0;
   box-shadow:none;
-  mix-blend-mode:normal;
   filter:contrast(1.02);
 }
 
@@ -295,7 +271,7 @@ nav .nav-cta{
   );
 }
 
-/* INTRO */
+/* ABOUT */
 
 .intro{
   background:var(--paper);
@@ -309,38 +285,21 @@ nav .nav-cta{
   align-items:start;
 }
 
-.intro-label{
-  color:var(--red);
-}
+.intro-label{color:var(--red)}
 
 .intro-content h2{
   max-width:850px;
   margin-bottom:30px;
 }
 
-.intro-content .copy + .copy{
-  margin-top:17px;
-}
-
-.intro-signature{
-  margin-top:28px;
-  font-size:12px;
-  font-weight:700;
-}
+.intro-content .copy + .copy{margin-top:17px}
+.intro-signature{margin-top:28px;font-size:12px;font-weight:700}
 
 /* EXPERTISE */
 
-.expertise{
-  background:var(--cream);
-}
-
-.section-heading{
-  max-width:780px;
-}
-
-.section-heading h2{
-  margin-bottom:22px;
-}
+.expertise{background:var(--cream)}
+.section-heading{max-width:780px}
+.section-heading h2{margin-bottom:22px}
 
 .expertise-grid{
   display:grid;
@@ -365,10 +324,7 @@ nav .nav-cta{
   font-weight:700;
 }
 
-.expertise-card h3{
-  margin-bottom:13px;
-  font-size:25px;
-}
+.expertise-card h3{margin-bottom:13px;font-size:25px}
 
 .expertise-card p{
   color:var(--muted);
@@ -376,11 +332,12 @@ nav .nav-cta{
   line-height:1.8;
 }
 
-/* JOURNEY */
+/* JOURNEY MAP */
 
 .journey{
   color:white;
   background:linear-gradient(135deg,#2B2220,var(--deep-red) 65%,#481719);
+  overflow:hidden;
 }
 
 .journey-top{
@@ -390,45 +347,105 @@ nav .nav-cta{
   gap:35px;
 }
 
-.journey-top h2{
-  max-width:720px;
-}
+.journey-top h2{max-width:720px}
 
 .journey-top .copy{
   max-width:310px;
   color:rgba(255,255,255,.72);
 }
 
-.journey-facts{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  margin-top:60px;
-  border-top:1px solid rgba(255,255,255,.25);
+.journey-map{
+  position:relative;
+  width:100%;
+  max-width:1000px;
+  margin:45px auto 0;
 }
 
-.journey-fact{
-  padding:27px 0;
-  border-bottom:1px solid rgba(255,255,255,.25);
-}
-
-.journey-fact strong{
+.journey-map svg{
   display:block;
-  margin-bottom:9px;
-  font-family:'Playfair Display',serif;
-  font-size:clamp(25px,3vw,40px);
-  font-weight:400;
-  letter-spacing:-.05em;
+  width:100%;
+  height:auto;
+  overflow:visible;
 }
 
-.journey-fact span{
-  color:rgba(255,255,255,.7);
-  font-size:11px;
+.map-land{
+  fill:rgba(255,255,255,.075);
+  stroke:rgba(255,255,255,.25);
+  stroke-width:1.5;
+}
+
+.map-region{
+  fill:rgba(255,255,255,.38);
+  font:500 10px 'DM Sans',sans-serif;
+  letter-spacing:3px;
+}
+
+.map-route-shadow{
+  fill:none;
+  stroke:rgba(20,10,10,.35);
+  stroke-width:5;
+  stroke-linecap:round;
+}
+
+.map-route{
+  fill:none;
+  stroke:#F5D8B8;
+  stroke-width:2.5;
+  stroke-linecap:round;
+  stroke-dasharray:7 9;
+}
+
+.map-pin-halo{fill:rgba(245,216,184,.18)}
+.map-pin{fill:#F5D8B8;stroke:#68191D;stroke-width:3}
+.map-pin-core{fill:#68191D}
+
+.map-stop-label{
+  fill:#fff;
+  font:600 14px 'DM Sans',sans-serif;
+}
+
+.map-stop-detail{
+  fill:rgba(255,255,255,.68);
+  font:400 10px 'DM Sans',sans-serif;
+}
+
+.map-caption{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:15px;
+  padding-top:25px;
+  border-top:1px solid rgba(255,255,255,.22);
+}
+
+.map-stop{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.map-stop-number{
+  color:#F5D8B8;
+  font-size:10px;
+  font-weight:700;
+}
+
+.map-stop strong{
+  display:block;
+  margin-bottom:4px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.map-stop span:last-child{
+  color:rgba(255,255,255,.65);
+  font-size:10px;
+  line-height:1.6;
 }
 
 .journey-statement{
   max-width:750px;
-  margin-top:45px;
+  margin-top:40px;
   color:rgba(255,255,255,.85);
   font-size:15px;
   line-height:1.9;
@@ -446,9 +463,7 @@ nav .nav-cta{
   margin:auto;
 }
 
-.philosophy>.copy{
-  margin:25px auto 0;
-}
+.philosophy>.copy{margin:25px auto 0}
 
 .principles{
   display:grid;
@@ -481,7 +496,7 @@ nav .nav-cta{
   line-height:1.8;
 }
 
-/* FEATURED PRODUCT */
+/* EBOOK */
 
 .product{
   display:grid;
@@ -505,9 +520,7 @@ nav .nav-cta{
   object-fit:contain;
 }
 
-.product-content h2{
-  margin-bottom:25px;
-}
+.product-content h2{margin-bottom:25px}
 
 .product-description{
   max-width:550px;
@@ -558,9 +571,7 @@ nav .nav-cta{
   background:linear-gradient(135deg,#2B2220,#68191D 75%);
 }
 
-.services-heading{
-  max-width:760px;
-}
+.services-heading{max-width:760px}
 
 .services-heading .copy{
   margin-top:22px;
@@ -581,9 +592,7 @@ nav .nav-cta{
   background:rgba(255,255,255,.045);
 }
 
-.service-card h3{
-  margin-bottom:18px;
-}
+.service-card h3{margin-bottom:18px}
 
 .service-card p{
   color:rgba(255,255,255,.75);
@@ -600,11 +609,9 @@ nav .nav-cta{
   font-weight:600;
 }
 
-/* CONTENT / SOCIAL */
+/* SOCIAL */
 
-.content-section{
-  background:var(--paper);
-}
+.content-section{background:var(--paper)}
 
 .content-layout{
   display:grid;
@@ -613,9 +620,7 @@ nav .nav-cta{
   align-items:center;
 }
 
-.content-layout h2{
-  margin-bottom:22px;
-}
+.content-layout h2{margin-bottom:22px}
 
 .social-cards{
   display:grid;
@@ -654,10 +659,7 @@ nav .nav-cta{
   background:linear-gradient(135deg,#8B2528,#68191D 65%,#451719);
 }
 
-.contact h2{
-  max-width:900px;
-  margin:auto;
-}
+.contact h2{max-width:900px;margin:auto}
 
 .contact>.copy{
   margin:25px auto 0;
@@ -721,74 +723,42 @@ footer{
   border-top:1px solid rgba(255,255,255,.2);
 }
 
-footer .logo{
-  font-size:27px;
-}
+footer .logo{font-size:27px}
 
 footer p{
   color:rgba(255,255,255,.7);
   font-size:10px;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 
 @media(max-width:1000px){
-  :root{
-    --side:6%;
-    --section:85px;
-  }
+  :root{--side:6%;--section:85px}
 
-  .logo{
-    font-size:31px;
-  }
+  .logo{font-size:31px}
+  nav{gap:13px}
+  nav a{font-size:10px}
 
-  nav{
-    gap:13px;
-  }
+  .hero{grid-template-columns:1fr .8fr}
+  .hero h1{font-size:clamp(70px,9vw,110px)}
+  .hero-portrait{min-height:480px}
 
-  nav a{
-    font-size:10px;
-  }
-
-  .hero{
-    grid-template-columns:1fr .8fr;
-  }
-
-  .hero h1{
-    font-size:clamp(70px,9vw,110px);
-  }
-
-  .hero-portrait{
-    min-height:480px;
-  }
-
-  .expertise-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .principles{
-    grid-template-columns:repeat(2,1fr);
-  }
+  .expertise-grid{grid-template-columns:repeat(2,1fr)}
+  .principles{grid-template-columns:repeat(2,1fr)}
 }
 
+/* MOBILE */
+
 @media(max-width:700px){
-  :root{
-    --side:7%;
-    --section:68px;
-  }
+  :root{--side:7%;--section:68px}
 
   header{
     min-height:68px;
     padding:12px 7%;
   }
 
-  .logo{
-    font-size:28px;
-  }
-
-  nav{
-    display:none;
-  }
+  .logo{font-size:28px}
+  nav{display:none}
 
   .hero{
     min-height:calc(100svh - 68px);
@@ -798,9 +768,7 @@ footer p{
     gap:0;
   }
 
-  .hero .eyebrow{
-    margin-bottom:24px;
-  }
+  .hero .eyebrow{margin-bottom:24px}
 
   .hero h1{
     font-size:clamp(58px,13.5vw,94px);
@@ -813,14 +781,8 @@ footer p{
     font-size:13px;
   }
 
-  .hero-actions{
-    margin-top:22px;
-  }
-
-  .hero-note{
-    margin-top:20px;
-    font-size:9px;
-  }
+  .hero-actions{margin-top:22px}
+  .hero-note{margin-top:20px;font-size:9px}
 
   .hero-portrait{
     min-height:300px;
@@ -850,9 +812,7 @@ footer p{
     gap:20px;
   }
 
-  .intro-content h2{
-    font-size:clamp(45px,12vw,70px);
-  }
+  .intro-content h2{font-size:clamp(45px,12vw,70px)}
 
   .expertise-grid{
     grid-template-columns:1fr 1fr;
@@ -864,13 +824,8 @@ footer p{
     padding:20px 16px;
   }
 
-  .expertise-number{
-    margin-bottom:28px;
-  }
-
-  .expertise-card h3{
-    font-size:22px;
-  }
+  .expertise-number{margin-bottom:28px}
+  .expertise-card h3{font-size:22px}
 
   .journey-top{
     flex-direction:column;
@@ -878,15 +833,21 @@ footer p{
     gap:22px;
   }
 
-  .journey-facts{
-    grid-template-columns:1fr;
-    gap:0;
-    margin-top:35px;
+  .journey-map{
+    width:115%;
+    max-width:none;
+    margin:35px 0 0 -7.5%;
   }
 
-  .journey-fact{
-    padding:20px 0;
+  .map-stop-label{font-size:17px}
+  .map-stop-detail{font-size:12px}
+
+  .map-caption{
+    grid-template-columns:1fr 1fr;
+    gap:22px 12px;
   }
+
+  .journey-statement{font-size:13px}
 
   .principles{
     grid-template-columns:1fr 1fr;
@@ -899,22 +860,16 @@ footer p{
     padding:18px;
   }
 
-  .principle span{
-    font-size:23px;
-  }
+  .principle span{font-size:23px}
 
   .product{
     grid-template-columns:1fr;
     gap:32px;
   }
 
-  .product-visual img{
-    max-width:390px;
-  }
+  .product-visual img{max-width:390px}
 
-  .product-content h2{
-    font-size:clamp(45px,12vw,70px);
-  }
+  .product-content h2{font-size:clamp(45px,12vw,70px)}
 
   .product-benefits{
     grid-template-columns:1fr;
@@ -942,9 +897,7 @@ footer p{
     padding:18px;
   }
 
-  .social-card strong{
-    font-size:23px;
-  }
+  .social-card strong{font-size:23px}
 
   footer{
     flex-direction:column;
@@ -954,31 +907,15 @@ footer p{
 }
 
 @media(max-width:380px){
-  .hero h1{
-    font-size:56px;
-  }
-
-  .hero-actions{
-    gap:8px;
-  }
-
-  .hero-actions .button{
-    padding:12px 16px;
-  }
-
-  .principles{
-    grid-template-columns:1fr;
-  }
+  .hero h1{font-size:56px}
+  .hero-actions{gap:8px}
+  .hero-actions .button{padding:12px 16px}
+  .principles{grid-template-columns:1fr}
 }
 
 @media(prefers-reduced-motion:reduce){
-  html{
-    scroll-behavior:auto;
-  }
-
-  *,
-  *::before,
-  *::after{
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
     transition:none!important;
     animation:none!important;
   }
@@ -1135,7 +1072,7 @@ footer p{
 
 </section>
 
-<!-- JOURNEY -->
+<!-- JOURNEY MAP -->
 
 <section class="journey" id="journey">
 
@@ -1146,34 +1083,125 @@ footer p{
     </div>
 
     <p class="copy">
-      Every café, every team and every experience has helped
-      shape the way I understand specialty coffee.
+      Every place has added something to my story.
+      Follow the route that brought me here.
     </p>
   </div>
 
-  <div class="journey-facts">
+  <div class="journey-map" role="img" aria-label="Illustrated route from Rwanda to Saudi Arabia, Qatar and Kuwait">
 
-    <div class="journey-fact">
-      <strong>Rwanda</strong>
-      <span>Where my story began.</span>
+    <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+      <!-- Simplified map shapes -->
+
+      <path class="map-land" d="M52 95 L89 67 135 78 158 105 190 103 214 131 204 160 225 186 213 221 232 252 213 283 198 321 175 356 151 338 139 303 117 281 111 248 83 224 91 194 69 165 52 132Z"/>
+
+      <path class="map-land" d="M240 60 L280 42 318 54 342 83 369 91 386 119 371 145 346 157 325 184 302 177 280 153 253 143 233 113Z"/>
+
+      <path class="map-land" d="M386 105 L426 91 468 99 500 86 534 93 566 81 604 96 640 89 682 112 701 142 681 164 650 168 632 190 600 195 580 221 551 224 526 205 496 210 474 190 444 186 419 161 393 151Z"/>
+
+      <path class="map-land" d="M370 198 L399 191 421 211 425 244 408 269 390 260 377 232Z"/>
+
+      <path class="map-land" d="M478 216 L507 207 534 218 548 241 535 259 509 254 489 239Z"/>
+
+      <path class="map-land" d="M544 262 L574 251 603 264 616 289 599 308 572 300 551 283Z"/>
+
+      <path class="map-land" d="M304 272 L329 259 348 274 354 300 337 318 316 306Z"/>
+
+      <text class="map-region" x="104" y="390">AFRICA</text>
+      <text class="map-region" x="530" y="55">MIDDLE EAST</text>
+      <text class="map-region" x="247" y="350">INDIAN OCEAN</text>
+
+      <!-- Connecting route -->
+
+      <path class="map-route-shadow" d="M180 285 C225 230 290 190 360 180 S465 185 495 170 S530 150 565 135"/>
+
+      <path class="map-route" d="M180 285 C225 230 290 190 360 180 S465 185 495 170 S530 150 565 135"/>
+
+      <!-- Rwanda -->
+
+      <g>
+        <circle class="map-pin-halo" cx="180" cy="285" r="18"/>
+        <circle class="map-pin" cx="180" cy="285" r="8"/>
+        <circle class="map-pin-core" cx="180" cy="285" r="3"/>
+        <text class="map-stop-label" x="145" y="321">RWANDA</text>
+        <text class="map-stop-detail" x="145" y="337">Where it began</text>
+      </g>
+
+      <!-- Saudi Arabia -->
+
+      <g>
+        <circle class="map-pin-halo" cx="360" cy="180" r="18"/>
+        <circle class="map-pin" cx="360" cy="180" r="8"/>
+        <circle class="map-pin-core" cx="360" cy="180" r="3"/>
+        <text class="map-stop-label" x="302" y="145">SAUDI ARABIA</text>
+        <text class="map-stop-detail" x="302" y="160">A new chapter</text>
+      </g>
+
+      <!-- Qatar -->
+
+      <g>
+        <circle class="map-pin-halo" cx="495" cy="170" r="18"/>
+        <circle class="map-pin" cx="495" cy="170" r="8"/>
+        <circle class="map-pin-core" cx="495" cy="170" r="3"/>
+        <text class="map-stop-label" x="468" y="207">QATAR</text>
+        <text class="map-stop-detail" x="468" y="222">New experiences</text>
+      </g>
+
+      <!-- Kuwait -->
+
+      <g>
+        <circle class="map-pin-halo" cx="565" cy="135" r="18"/>
+        <circle class="map-pin" cx="565" cy="135" r="8"/>
+        <circle class="map-pin-core" cx="565" cy="135" r="3"/>
+        <text class="map-stop-label" x="588" y="128">KUWAIT</text>
+        <text class="map-stop-detail" x="588" y="143">Where I am today</text>
+      </g>
+
+    </svg>
+
+  </div>
+
+  <div class="map-caption">
+
+    <div class="map-stop">
+      <span class="map-stop-number">01</span>
+      <div>
+        <strong>Rwanda</strong>
+        <span>My roots and the beginning of my story.</span>
+      </div>
     </div>
 
-    <div class="journey-fact">
-      <strong>Saudi Arabia · Qatar</strong>
-      <span>Places that shaped my professional journey.</span>
+    <div class="map-stop">
+      <span class="map-stop-number">02</span>
+      <div>
+        <strong>Saudi Arabia</strong>
+        <span>Where my professional journey developed.</span>
+      </div>
     </div>
 
-    <div class="journey-fact">
-      <strong>Kuwait</strong>
-      <span>Where I continue to work and grow.</span>
+    <div class="map-stop">
+      <span class="map-stop-number">03</span>
+      <div>
+        <strong>Qatar</strong>
+        <span>Another chapter along the way.</span>
+      </div>
+    </div>
+
+    <div class="map-stop">
+      <span class="map-stop-number">04</span>
+      <div>
+        <strong>Kuwait</strong>
+        <span>Where I continue to learn and grow.</span>
+      </div>
     </div>
 
   </div>
 
   <p class="journey-statement">
-    Today, my work brings together coffee operations, barista
-    development and coffee education. I continue learning behind
-    the bar and sharing those lessons through Findalii.
+    From Rwanda to Saudi Arabia, then Qatar and Kuwait.
+    Different places, people and experiences have shaped my path.
+    Coffee has been the passion connecting every chapter.
   </p>
 
 </section>
@@ -1195,30 +1223,22 @@ footer p{
 
     <article class="principle">
       <span>Understand first.</span>
-      <p>
-        Do not just copy a recipe. Learn what each step does.
-      </p>
+      <p>Do not just copy a recipe. Learn what each step does.</p>
     </article>
 
     <article class="principle">
       <span>Pay attention.</span>
-      <p>
-        Observe your coffee, your equipment and the result in the cup.
-      </p>
+      <p>Observe your coffee, your equipment and the result in the cup.</p>
     </article>
 
     <article class="principle">
       <span>Stay consistent.</span>
-      <p>
-        Build habits that help you deliver quality every day.
-      </p>
+      <p>Build habits that help you deliver quality every day.</p>
     </article>
 
     <article class="principle">
       <span>Keep growing.</span>
-      <p>
-        Treat every shift and every cup as a chance to improve.
-      </p>
+      <p>Treat every shift and every cup as a chance to improve.</p>
     </article>
 
   </div>
@@ -1256,12 +1276,10 @@ footer p{
     </p>
 
     <div class="product-benefits">
-
       <div class="product-benefit">Develop a professional mindset.</div>
       <div class="product-benefit">Build confidence behind the bar.</div>
       <div class="product-benefit">Understand coffee beyond recipes.</div>
       <div class="product-benefit">Take your development seriously.</div>
-
     </div>
 
     <div class="product-actions">
@@ -1307,35 +1325,29 @@ footer p{
 
     <article class="service-card">
       <h3>Barista education</h3>
-
       <p>
         Interested in improving your coffee knowledge or developing
         your skills behind the bar? Get in touch to discuss training
         and educational opportunities.
       </p>
-
       <a href="#contact">Discuss training →</a>
     </article>
 
     <article class="service-card">
       <h3>Brand collaborations</h3>
-
       <p>
         Work together on coffee education, product storytelling
         and content that connects coffee brands with their audience.
       </p>
-
       <a href="#contact">Discuss a partnership →</a>
     </article>
 
     <article class="service-card">
       <h3>Content partnerships</h3>
-
       <p>
         Create useful coffee content for people who want to learn
         more about specialty coffee, equipment and the craft.
       </p>
-
       <a href="#contact">Start a conversation →</a>
     </article>
 
