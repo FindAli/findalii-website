@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -100,6 +101,7 @@ section{
   font-weight:700;
   letter-spacing:.035em;
   transition:background .2s ease,color .2s ease;
+  cursor:pointer;
 }
 
 .button:hover{background:var(--deep-red)}
@@ -742,6 +744,130 @@ footer p{
   font-size:10px;
 }
 
+/* FORMS AND MODALS */
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(20,15,13,.72);
+  backdrop-filter:blur(7px);
+}
+
+.modal-overlay.is-open{display:flex}
+
+.modal-panel{
+  position:relative;
+  width:min(100%,560px);
+  max-height:90svh;
+  overflow-y:auto;
+  padding:clamp(25px,5vw,42px);
+  background:var(--paper);
+  color:var(--dark);
+  box-shadow:0 25px 80px rgba(0,0,0,.25);
+}
+
+.modal-close{
+  position:absolute;
+  top:15px;
+  right:17px;
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--dark);
+  font-size:23px;
+  cursor:pointer;
+}
+
+.modal-panel .eyebrow{
+  color:var(--red);
+  margin:0 45px 14px 0;
+}
+
+.modal-panel h2{
+  font-size:clamp(38px,7vw,58px);
+  margin-bottom:12px;
+}
+
+.modal-intro{
+  margin-bottom:24px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.contact-form{
+  display:grid;
+  gap:14px;
+}
+
+.form-field{
+  display:grid;
+  gap:6px;
+}
+
+.form-field label{
+  font-size:11px;
+  font-weight:700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid rgba(36,29,25,.22);
+  border-radius:0;
+  background:white;
+  color:var(--dark);
+  font:13px 'DM Sans',sans-serif;
+  outline:none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  border-color:var(--red);
+}
+
+.form-field textarea{
+  min-height:125px;
+  resize:vertical;
+}
+
+.form-submit{
+  width:100%;
+  cursor:pointer;
+}
+
+.form-submit:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+
+.form-status{
+  min-height:20px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.form-status.success{color:#24633b}
+.form-status.error{color:#9b2525}
+
+.hp-field{
+  position:absolute!important;
+  left:-10000px!important;
+  width:1px!important;
+  height:1px!important;
+  overflow:hidden!important;
+}
+
 /* TABLET */
 
 @media(max-width:1000px){
@@ -915,6 +1041,16 @@ footer p{
     flex-direction:column;
     align-items:flex-start;
     gap:9px;
+  }
+
+  .modal-overlay{
+    padding:12px;
+    align-items:flex-end;
+  }
+
+  .modal-panel{
+    max-height:92svh;
+    padding:27px 22px;
   }
 }
 
@@ -1330,7 +1466,7 @@ footer p{
         your skills behind the bar? Get in touch to discuss training
         and educational opportunities.
       </p>
-      <a href="#contact">Discuss training →</a>
+      <a href="#contact" data-open-contact data-subject="Barista education">Discuss training →</a>
     </article>
 
     <article class="service-card">
@@ -1339,7 +1475,7 @@ footer p{
         Work together on coffee education, product storytelling
         and content that connects coffee brands with their audience.
       </p>
-      <a href="#contact">Discuss a partnership →</a>
+      <a href="#contact" data-open-collaboration data-type="Brand collaboration">Discuss a partnership →</a>
     </article>
 
     <article class="service-card">
@@ -1348,7 +1484,7 @@ footer p{
         Create useful coffee content for people who want to learn
         more about specialty coffee, equipment and the craft.
       </p>
-      <a href="#contact">Start a conversation →</a>
+      <a href="#contact" data-open-collaboration data-type="Content partnership">Start a conversation →</a>
     </article>
 
   </div>
@@ -1423,36 +1559,340 @@ footer p{
   </p>
 
   <div class="contact-actions">
+    <button class="button" type="button" data-open-contact data-subject="General enquiry">
+      Send me a message
+    </button>
 
-    <a
-      class="button"
-      href="https://www.instagram.com/find.alii/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Contact me on Instagram
+    <button class="button button-outline" type="button" data-open-collaboration data-type="Brand collaboration">
+      Discuss a collaboration
+    </button>
+
+    <a class="button button-outline" href="mailto:hello@findalii.online">
+      Email me
     </a>
-
-    <a
-      class="button button-outline"
-      href="https://www.youtube.com/@Brewsbyali"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Visit YouTube
-    </a>
-
   </div>
 
   <div class="contact-socials">
     <a href="https://www.instagram.com/find.alii/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="https://www.youtube.com/@Brewsbyali" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="mailto:hello@findalii.online">hello@findalii.online</a>
     <a href="#ebook">Barista Mindset</a>
   </div>
 
 </section>
 
 </main>
+
+<!-- GENERAL CONTACT MODAL -->
+
+<div class="modal-overlay" id="contactModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+
+    <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+
+    <div class="eyebrow">Get in touch</div>
+
+    <h2 id="contactModalTitle">Send me a message.</h2>
+
+    <p class="modal-intro">
+      Tell me what you have in mind. Your message will be sent directly to hello@findalii.online.
+    </p>
+
+    <form class="contact-form" id="generalContactForm">
+
+      <div class="form-field">
+        <label for="contactName">Your name *</label>
+        <input id="contactName" name="name" autocomplete="name" required maxlength="120">
+      </div>
+
+      <div class="form-field">
+        <label for="contactEmail">Email address *</label>
+        <input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+      </div>
+
+      <div class="form-field">
+        <label for="contactSubject">Subject *</label>
+        <input id="contactSubject" name="subject" required maxlength="100" value="General enquiry">
+      </div>
+
+      <div class="form-field">
+        <label for="contactMessage">Your message *</label>
+        <textarea id="contactMessage" name="message" required maxlength="5000" placeholder="Write your message here..."></textarea>
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="contactWebsite">Leave this field empty</label>
+        <input id="contactWebsite" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="button form-submit" type="submit">Send message</button>
+
+      <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+
+    </form>
+  </div>
+</div>
+
+<!-- COLLABORATION MODAL -->
+
+<div class="modal-overlay" id="collaborationModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="collaborationModalTitle">
+
+    <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+
+    <div class="eyebrow">Let's work together</div>
+
+    <h2 id="collaborationModalTitle">Tell me about your idea.</h2>
+
+    <p class="modal-intro">
+      Share a few details about your brand or project. I'll get back to you by email.
+    </p>
+
+    <form class="contact-form" id="collaborationForm">
+
+      <div class="form-field">
+        <label for="collabName">Your name *</label>
+        <input id="collabName" name="name" autocomplete="name" required maxlength="120">
+      </div>
+
+      <div class="form-field">
+        <label for="collabEmail">Email address *</label>
+        <input id="collabEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+      </div>
+
+      <div class="form-field">
+        <label for="collabInstagram">Instagram username</label>
+        <input id="collabInstagram" name="instagram" placeholder="@yourusername" maxlength="120">
+      </div>
+
+      <div class="form-field">
+        <label for="collabCompany">Company / Brand</label>
+        <input id="collabCompany" name="company" maxlength="150">
+      </div>
+
+      <div class="form-field">
+        <label for="collabType">What would you like to discuss? *</label>
+        <select id="collabType" name="type" required>
+          <option value="Brand collaboration">Brand collaboration</option>
+          <option value="Content partnership">Content partnership</option>
+          <option value="Product feature">Product feature</option>
+          <option value="Campaign">Campaign</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="collabMessage">Tell me about the project *</label>
+        <textarea id="collabMessage" name="message" required maxlength="5000" placeholder="Share your idea, goals and any useful details..."></textarea>
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="collabWebsite">Leave this field empty</label>
+        <input id="collabWebsite" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="button form-submit" type="submit">Send collaboration enquiry</button>
+
+      <p class="form-status" id="collaborationStatus" role="status" aria-live="polite"></p>
+
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  const contactModal = document.getElementById('contactModal');
+  const collaborationModal = document.getElementById('collaborationModal');
+
+  let activeModal = null;
+
+  function openModal(modal) {
+    if (activeModal) closeModal(activeModal);
+
+    activeModal = modal;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    const firstInput = modal.querySelector(
+      'input:not([tabindex="-1"]), textarea, select'
+    );
+
+    if (firstInput) {
+      setTimeout(() => firstInput.focus(), 50);
+    }
+  }
+
+  function closeModal(modal) {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+
+    if (activeModal === modal) {
+      activeModal = null;
+    }
+
+    document.body.style.overflow = '';
+  }
+
+  /* OPEN GENERAL CONTACT FORM */
+
+  document.querySelectorAll('[data-open-contact]').forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+
+      const subject = button.getAttribute('data-subject') || 'General enquiry';
+
+      document.getElementById('contactSubject').value = subject;
+
+      openModal(contactModal);
+    });
+  });
+
+  /* OPEN COLLABORATION FORM */
+
+  document.querySelectorAll('[data-open-collaboration]').forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+
+      const type = button.getAttribute('data-type') || 'Brand collaboration';
+      const select = document.getElementById('collabType');
+
+      const matchingOption = Array.from(select.options).find(
+        option => option.value === type
+      );
+
+      select.value = matchingOption ? type : 'Other';
+
+      openModal(collaborationModal);
+    });
+  });
+
+  /* CLOSE BUTTONS */
+
+  document.querySelectorAll('[data-close-modal]').forEach(button => {
+    button.addEventListener('click', () => {
+      closeModal(button.closest('.modal-overlay'));
+    });
+  });
+
+  /* CLOSE WHEN CLICKING OUTSIDE THE FORM */
+
+  [contactModal, collaborationModal].forEach(modal => {
+    modal.addEventListener('click', event => {
+      if (event.target === modal) {
+        closeModal(modal);
+      }
+    });
+  });
+
+  /* CLOSE WITH ESCAPE KEY */
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && activeModal) {
+      closeModal(activeModal);
+    }
+  });
+
+  /* SEND FORM DATA TO THE CLOUDFLARE WORKER */
+
+  async function submitForm(form, status, submitButton, isCollaboration) {
+    const data = new FormData(form);
+
+    const payload = {
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      instagram: String(data.get('instagram') || '').trim(),
+      company: String(data.get('company') || '').trim(),
+
+      type: isCollaboration
+        ? String(data.get('type') || '').trim()
+        : 'General contact: ' + String(data.get('subject') || '').trim(),
+
+      message: String(data.get('message') || '').trim(),
+      website: String(data.get('website') || '').trim()
+    };
+
+    status.textContent = 'Sending your message...';
+    status.className = 'form-status';
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+
+    try {
+      const response = await fetch('/api/collaboration', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || 'Your message could not be sent. Please try again.'
+        );
+      }
+
+      status.textContent = 'Thank you. Your message has been sent successfully.';
+      status.className = 'form-status success';
+
+      form.reset();
+
+      if (!isCollaboration) {
+        document.getElementById('contactSubject').value = 'General enquiry';
+      }
+
+      setTimeout(() => {
+        closeModal(form.closest('.modal-overlay'));
+      }, 1800);
+
+    } catch (error) {
+      status.textContent = error.message || 'Something went wrong. Please try again.';
+      status.className = 'form-status error';
+
+    } finally {
+      submitButton.disabled = false;
+
+      submitButton.textContent = isCollaboration
+        ? 'Send collaboration enquiry'
+        : 'Send message';
+    }
+  }
+
+  /* GENERAL CONTACT FORM */
+
+  const generalForm = document.getElementById('generalContactForm');
+
+  generalForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    submitForm(
+      generalForm,
+      document.getElementById('contactStatus'),
+      generalForm.querySelector('button[type="submit"]'),
+      false
+    );
+  });
+
+  /* COLLABORATION FORM */
+
+  const collaborationForm = document.getElementById('collaborationForm');
+
+  collaborationForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    submitForm(
+      collaborationForm,
+      document.getElementById('collaborationStatus'),
+      collaborationForm.querySelector('button[type="submit"]'),
+      true
+    );
+  });
+
+})();
+</script>
 
 <footer>
   <a class="logo" href="#home">Findalii</a>
