@@ -1,4 +1,3 @@
-
 const CONTENT_KEYS = [
   "hero_eyebrow",
   "hero_title",
@@ -255,6 +254,8 @@ async function handleMedia(request, env) {
   });
 }
 
+/* CONTACT AND COLLABORATION EMAIL */
+
 async function handleCollaboration(request, env) {
   if (request.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
@@ -268,7 +269,10 @@ async function handleCollaboration(request, env) {
 
   const origin = request.headers.get("Origin");
 
-  if (origin && origin !== "https://findalii.online") {
+  if (
+    origin &&
+    origin !== "https://findalii.online"
+  ) {
     return json({ error: "Invalid origin" }, 403);
   }
 
@@ -280,7 +284,7 @@ async function handleCollaboration(request, env) {
     return json({ error: "Invalid request" }, 400);
   }
 
-  // Spam protection: hidden honeypot field.
+  // Hidden honeypot field for basic spam protection.
   if (body.website) {
     return json({ success: true });
   }
@@ -304,6 +308,31 @@ async function handleCollaboration(request, env) {
     }, 400);
   }
 
+  const isGeneralContact = type.startsWith("General contact:");
+
+  const subject = isGeneralContact
+    ? `Website contact: ${type.replace("General contact:", "").trim()}`
+    : `Collaboration request: ${type}`;
+
+  const emailHeading = isGeneralContact
+    ? "NEW WEBSITE CONTACT MESSAGE"
+    : "NEW COLLABORATION REQUEST";
+
+  const emailText = [
+    emailHeading,
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Instagram: ${instagram || "Not provided"}`,
+    `Company / Brand: ${company || "Not provided"}`,
+    `Enquiry type: ${type}`,
+    "",
+    "MESSAGE:",
+    message,
+    "",
+    "Sent from: https://findalii.online"
+  ].join("\n");
+
   const emailResponse = await fetch(
     "https://api.resend.com/emails",
     {
@@ -316,24 +345,21 @@ async function handleCollaboration(request, env) {
         from: "Findalii Website <website@findalii.online>",
         to: ["hello@findalii.online"],
         reply_to: email,
-        subject: `Collaboration request: ${type}`,
-        text: [
-          "NEW COLLABORATION REQUEST",
-          "",
-          `Name: ${name}`,
-          `Email: ${email}`,
-          `Instagram: ${instagram || "Not provided"}`,
-          `Company / Brand: ${company || "Not provided"}`,
-          `Collaboration type: ${type}`,
-          "",
-          "MESSAGE:",
-          message
-        ].join("\n")
+        subject,
+        text: emailText
       })
     }
   );
 
   if (!emailResponse.ok) {
+    const errorText = await emailResponse.text();
+
+    console.error(
+      "Resend email error:",
+      emailResponse.status,
+      errorText
+    );
+
     return json({
       error: "Your message could not be sent. Please try again."
     }, 502);
@@ -341,6 +367,8 @@ async function handleCollaboration(request, env) {
 
   return json({ success: true });
 }
+
+/* PUBLIC MEDIA FILES */
 
 async function serveMedia(request, env, url) {
   if (
@@ -373,10 +401,12 @@ async function serveMedia(request, env, url) {
   const headers = new Headers();
 
   object.writeHttpMetadata(headers);
+
   headers.set(
     "Cache-Control",
     "public, max-age=31536000, immutable"
   );
+
   headers.set("X-Content-Type-Options", "nosniff");
 
   return new Response(
@@ -385,11 +415,14 @@ async function serveMedia(request, env, url) {
   );
 }
 
+/* MAIN WORKER */
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     try {
+
       if (url.pathname.startsWith("/media/")) {
         return await serveMedia(request, env, url);
       }
@@ -407,11 +440,13 @@ export default {
       }
 
       if (url.pathname.startsWith("/api/")) {
+
         if (url.pathname === "/api/login") {
           return await handleLogin(request, env);
         }
 
         if (url.pathname === "/api/logout") {
+
           if (request.method !== "POST") {
             return json({
               error: "Method not allowed"
@@ -442,6 +477,7 @@ export default {
           url.pathname === "/api/content" ||
           url.pathname === "/api/media"
         ) {
+
           const session = await authenticate(request, env);
 
           if (!session) {
@@ -465,6 +501,7 @@ export default {
       return env.ASSETS.fetch(request);
 
     } catch (error) {
+
       console.error("Worker error:", error);
 
       return json({
