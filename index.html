@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -729,6 +730,88 @@ footer p {
   .scroll-reveal {
     opacity:1;
     transform:none;
+  }
+}
+
+/* DESKTOP REFINEMENT */
+
+@media (min-width:951px) {
+  :root {
+    --side:clamp(48px,7vw,132px);
+    --space:clamp(100px,8vw,145px);
+  }
+
+  header {
+    min-height:92px;
+    padding:20px var(--side);
+  }
+
+  .logo {
+    font-size:40px;
+  }
+
+  nav {
+    gap:clamp(20px,2.1vw,38px);
+  }
+
+  nav a {
+    font-size:12px;
+  }
+
+  .hero {
+    width:100%;
+    max-width:1600px;
+    min-height:min(760px,calc(100svh - 92px));
+    margin:0 auto;
+    padding:clamp(90px,10vh,145px) var(--side);
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);
+    align-items:center;
+    gap:clamp(48px,6vw,105px);
+  }
+
+  .hero > div {
+    width:100%;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+  }
+
+  .hero .eyebrow {
+    margin-bottom:28px;
+  }
+
+  .hero h1 {
+    max-width:100%;
+    font-size:clamp(68px,6.1vw,112px);
+    line-height:.88;
+    letter-spacing:-.075em;
+  }
+
+  .hero-description {
+    max-width:440px;
+    margin-top:0;
+    font-size:clamp(16px,1.15vw,18px);
+    line-height:1.85;
+    align-self:center;
+  }
+
+  .hero-actions {
+    align-self:start;
+    margin-top:24px;
+  }
+
+  .about,.ebook {
+    gap:clamp(65px,8vw,130px);
+  }
+
+  .about > div:last-child,
+  .ebook-content {
+    max-width:680px;
+  }
+
+  .timeline,.principles,.work-grid {
+    gap:clamp(24px,2.5vw,40px);
   }
 }
 
