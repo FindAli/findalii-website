@@ -121,13 +121,6 @@ h3 {
   margin-bottom:22px;
 }
 
-.brand-line {
-  font-size:16px;
-  letter-spacing:.12em;
-  color:var(--indigo);
-  margin-bottom:18px;
-}
-
 .body-copy {
   max-width:590px;
   font-size:14px;
@@ -173,13 +166,13 @@ section {
 
 .hero {
   max-width:1100px;
-  min-height:650px;
+  min-height:auto;
   margin:auto;
-  padding-top:115px;
-  padding-bottom:115px;
+  padding-top:15px;
+  padding-bottom:65px;
   display:grid;
   grid-template-columns:1fr;
-  align-items:center;
+  align-items:start;
 }
 
 .hero h1 {
@@ -652,7 +645,7 @@ footer p {
 
   .hero {
     grid-template-columns:1fr;
-    min-height:650px;
+    min-height:auto;
   }
 
   .about,.ebook {
@@ -692,15 +685,10 @@ footer p {
 
   .hero {
     min-height:auto;
-    padding-top:85px;
-    padding-bottom:65px;
+    padding-top:10px;
+    padding-bottom:50px;
     grid-template-columns:1fr;
-    gap:38px;
-  }
-
-  .brand-line {
-    font-size:12px;
-    margin-bottom:14px;
+    gap:20px;
   }
 
   h1 {
@@ -831,7 +819,6 @@ footer p {
 
 <section class="hero" id="home">
   <div>
-    <div class="eyebrow brand-line">Findalii · BrewsbyAli</div>
     <div class="eyebrow">Professional barista</div>
     <h1>Skill gets you in.<br>Mindset takes you further.</h1>
     <p class="hero-description">
@@ -1015,7 +1002,12 @@ footer p {
     <p class="ebook-note">Instant PDF access. Physical copies coming soon.</p>
 
     <div class="ebook-actions">
-      <a class="button" href="#contact">Get instant access</a>
+      <a
+        class="button"
+        href="https://findali.gumroad.com/l/lxqaxw"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Get instant access</a>
     </div>
 
     <div class="inside">
