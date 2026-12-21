@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,9 +23,16 @@
   --side:8%;
 }
 
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-html { scroll-behavior:smooth; scroll-padding-top:85px; }
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
 
 body {
   background:var(--white);
@@ -34,8 +42,14 @@ body {
   -webkit-font-smoothing:antialiased;
 }
 
-a { color:inherit; text-decoration:none; }
-button,a { -webkit-tap-highlight-color:transparent; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,a {
+  -webkit-tap-highlight-color:transparent;
+}
 
 header {
   min-height:86px;
@@ -58,18 +72,10 @@ header {
   white-space:nowrap;
 }
 
-.menu-toggle { display:none; }
-
 nav {
-  position:static;
   display:flex;
-  flex-direction:row;
   align-items:center;
   gap:clamp(14px,2.2vw,30px);
-  padding:0;
-  background:transparent;
-  border:0;
-  box-shadow:none;
 }
 
 nav a {
@@ -80,7 +86,9 @@ nav a {
   transition:color .2s ease;
 }
 
-nav a:hover { color:var(--indigo); }
+nav a:hover {
+  color:var(--indigo);
+}
 
 h1,h2,h3 {
   font-family:'Playfair Display',serif;
@@ -127,7 +135,9 @@ h3 {
   color:var(--muted);
 }
 
-section { padding:var(--space) var(--side); }
+section {
+  padding:var(--space) var(--side);
+}
 
 .button {
   display:inline-flex;
@@ -162,18 +172,19 @@ section { padding:var(--space) var(--side); }
 /* HERO */
 
 .hero {
-  max-width:1800px;
-  min-height:760px;
+  max-width:1100px;
+  min-height:650px;
   margin:auto;
   padding-top:115px;
   padding-bottom:115px;
   display:grid;
-  grid-template-columns:1.12fr .88fr;
+  grid-template-columns:1fr;
   align-items:center;
-  gap:65px;
 }
 
-.hero h1 { max-width:900px; }
+.hero h1 {
+  max-width:900px;
+}
 
 .hero-description {
   max-width:490px;
@@ -189,86 +200,6 @@ section { padding:var(--space) var(--side); }
   gap:12px;
 }
 
-/* ESPRESSO ILLUSTRATION */
-
-.hero-visual {
-  min-height:530px;
-  background:var(--black);
-  color:var(--white);
-  display:flex;
-  align-items:flex-end;
-  justify-content:flex-start;
-  padding:28px;
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-}
-
-.hero-visual::before {
-  content:"";
-  position:absolute;
-  width:75%;
-  aspect-ratio:1;
-  left:12%;
-  top:8%;
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:50%;
-  box-shadow:0 0 0 35px rgba(39,43,74,.25),0 0 0 70px rgba(39,43,74,.15);
-  animation:slow-rotate 35s linear infinite;
-  z-index:-1;
-}
-
-.coffee-sketch {
-  position:absolute;
-  width:88%;
-  max-width:570px;
-  left:6%;
-  top:10%;
-  overflow:visible;
-}
-
-.coffee-sketch path,
-.coffee-sketch line,
-.coffee-sketch ellipse,
-.coffee-sketch circle {
-  fill:none;
-  stroke:#F5F0E7;
-  stroke-width:2.2;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  stroke-dasharray:900;
-  stroke-dashoffset:900;
-  animation:draw-line 4s ease forwards;
-}
-
-.coffee-sketch .detail {
-  stroke:#B9BBD0;
-  stroke-width:1.5;
-  animation-delay:.8s;
-}
-
-.coffee-sketch .coffee-flow {
-  stroke:#C99A6B;
-  stroke-width:3;
-  stroke-dasharray:8 9;
-  animation:coffee-flow 2.2s linear infinite;
-}
-
-.coffee-sketch .cup-coffee {
-  fill:#C99A6B;
-  stroke:#C99A6B;
-  stroke-dasharray:none;
-  opacity:.8;
-}
-
-.visual-caption {
-  position:relative;
-  z-index:1;
-  font-size:10px;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-}
-
 /* ABOUT */
 
 .about {
@@ -279,58 +210,39 @@ section { padding:var(--space) var(--side); }
   border-top:1px solid var(--line);
 }
 
+/* Full portrait with no frame or border */
+
 .portrait {
   width:100%;
   aspect-ratio:3 / 4;
-  min-height:0;
-  background:var(--indigo);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-  position:relative;
+  padding:0;
+  margin:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
   overflow:hidden;
-  isolation:isolate;
 }
-
-.portrait::before {
-  content:"";
-  position:absolute;
-  width:75%;
-  aspect-ratio:1;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:50%;
-  box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);
-  animation:slow-rotate 40s linear infinite reverse;
-  z-index:-1;
-}
-
-/* UPDATED PORTRAIT */
 
 .portrait-photo {
   display:block;
-  position:relative;
-  z-index:1;
   width:100%;
   height:100%;
-  max-height:none;
   object-fit:contain;
   object-position:center;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
 }
 
-.portrait-label {
-  position:absolute;
-  bottom:24px;
-  left:24px;
-  z-index:2;
-  color:rgba(255,255,255,.72);
-  font-size:9px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
+.about h2 {
+  margin-bottom:28px;
 }
 
-.about h2 { margin-bottom:28px; }
-.about .body-copy + .body-copy { margin-top:16px; }
+.about .body-copy + .body-copy {
+  margin-top:16px;
+}
 
 .social-handle {
   margin-top:24px;
@@ -338,7 +250,9 @@ section { padding:var(--space) var(--side); }
   font-weight:600;
 }
 
-.social-handle a { color:var(--indigo); }
+.social-handle a {
+  color:var(--indigo);
+}
 
 /* JOURNEY */
 
@@ -355,7 +269,9 @@ section { padding:var(--space) var(--side); }
   margin-bottom:65px;
 }
 
-.journey h2 { max-width:750px; }
+.journey h2 {
+  max-width:750px;
+}
 
 .journey-intro .body-copy {
   max-width:300px;
@@ -380,7 +296,9 @@ section { padding:var(--space) var(--side); }
   margin-bottom:25px;
 }
 
-.timeline-item h3 { margin-bottom:12px; }
+.timeline-item h3 {
+  margin-bottom:12px;
+}
 
 .timeline-location {
   color:rgba(255,255,255,.55);
@@ -388,7 +306,9 @@ section { padding:var(--space) var(--side); }
   margin-bottom:20px;
 }
 
-.timeline-item ul { list-style:none; }
+.timeline-item ul {
+  list-style:none;
+}
 
 .timeline-item li {
   font-size:12px;
@@ -398,14 +318,18 @@ section { padding:var(--space) var(--side); }
 
 /* PHILOSOPHY */
 
-.philosophy { text-align:center; }
+.philosophy {
+  text-align:center;
+}
 
 .philosophy h2 {
   max-width:1050px;
   margin:0 auto;
 }
 
-.philosophy .body-copy { margin:25px auto 0; }
+.philosophy .body-copy {
+  margin:25px auto 0;
+}
 
 .principles {
   display:grid;
@@ -441,7 +365,9 @@ section { padding:var(--space) var(--side); }
   color:var(--white);
 }
 
-.work h2 { max-width:750px; }
+.work h2 {
+  max-width:750px;
+}
 
 .work .body-copy {
   color:rgba(255,255,255,.7);
@@ -460,7 +386,9 @@ section { padding:var(--space) var(--side); }
   border-top:1px solid rgba(255,255,255,.45);
 }
 
-.work-card h3 { margin-bottom:17px; }
+.work-card h3 {
+  margin-bottom:17px;
+}
 
 .work-card p {
   font-size:13px;
@@ -497,12 +425,8 @@ section { padding:var(--space) var(--side); }
   overflow:hidden;
 }
 
-/* UPDATED ACTUAL BOOK COVER */
-
 .ebook-cover-image {
   display:block;
-  position:relative;
-  z-index:1;
   width:100%;
   height:100%;
   max-height:650px;
@@ -510,7 +434,9 @@ section { padding:var(--space) var(--side); }
   object-position:center;
 }
 
-.ebook-content h2 { margin-bottom:22px; }
+.ebook-content h2 {
+  margin-bottom:22px;
+}
 
 .ebook-price {
   font-family:'Playfair Display',serif;
@@ -531,7 +457,9 @@ section { padding:var(--space) var(--side); }
   gap:12px;
 }
 
-.inside { margin-top:45px; }
+.inside {
+  margin-top:45px;
+}
 
 .inside h3 {
   font-size:22px;
@@ -564,14 +492,18 @@ section { padding:var(--space) var(--side); }
   font-size:11px;
 }
 
-.for-who { margin-top:35px; }
+.for-who {
+  margin-top:35px;
+}
 
 .for-who h3 {
   font-size:22px;
   margin-bottom:15px;
 }
 
-.for-who ul { list-style:none; }
+.for-who ul {
+  list-style:none;
+}
 
 .for-who li {
   font-size:12px;
@@ -623,7 +555,9 @@ section { padding:var(--space) var(--side); }
   padding-bottom:5px;
 }
 
-.contact-links a:hover { color:#AEB2D0; }
+.contact-links a:hover {
+  color:#AEB2D0;
+}
 
 .contact .button {
   background:var(--white);
@@ -648,7 +582,9 @@ footer {
   gap:20px;
 }
 
-footer .logo { font-size:25px; }
+footer .logo {
+  font-size:25px;
+}
 
 footer p {
   font-size:10px;
@@ -656,10 +592,6 @@ footer p {
 }
 
 /* ANIMATIONS */
-
-@keyframes draw-line { to { stroke-dashoffset:0; } }
-@keyframes coffee-flow { to { stroke-dashoffset:-34; } }
-@keyframes slow-rotate { to { transform:rotate(360deg); } }
 
 .scroll-reveal {
   opacity:0;
@@ -674,58 +606,79 @@ footer p {
 }
 
 @media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
+  html {
+    scroll-behavior:auto;
+  }
+
   *,*::before,*::after {
     animation-duration:.01ms!important;
     animation-iteration-count:1!important;
     transition-duration:.01ms!important;
   }
-  .scroll-reveal { opacity:1; transform:none; }
-  .coffee-sketch path,.coffee-sketch line,.coffee-sketch ellipse,
-  .coffee-sketch circle { stroke-dashoffset:0; }
+
+  .scroll-reveal {
+    opacity:1;
+    transform:none;
+  }
 }
 
 /* TABLET */
 
 @media (max-width:950px) {
-  :root { --space:80px; --side:6%; }
+  :root {
+    --space:80px;
+    --side:6%;
+  }
 
-  .logo { font-size:32px; }
+  .logo {
+    font-size:32px;
+  }
 
-  nav { gap:14px; }
-  nav a { font-size:10px; }
+  nav {
+    gap:14px;
+  }
+
+  nav a {
+    font-size:10px;
+  }
 
   .hero {
-    grid-template-columns:1fr .85fr;
-    gap:35px;
+    grid-template-columns:1fr;
     min-height:650px;
   }
 
-  .hero-visual { min-height:430px; }
-  .about,.ebook { gap:40px; }
+  .about,.ebook {
+    gap:40px;
+  }
 
   .timeline {
     grid-template-columns:repeat(2,1fr);
     row-gap:40px;
   }
 
-  .principles { grid-template-columns:repeat(2,1fr); }
+  .principles {
+    grid-template-columns:repeat(2,1fr);
+  }
 }
 
 /* MOBILE */
 
 @media (max-width:700px) {
-  :root { --space:68px; --side:7%; }
+  :root {
+    --space:68px;
+    --side:7%;
+  }
 
   header {
     min-height:70px;
     padding:13px 7%;
   }
 
-  .logo { font-size:25px; }
+  .logo {
+    font-size:25px;
+  }
 
-  nav,
-  .menu-toggle {
+  nav {
     display:none !important;
   }
 
@@ -754,13 +707,8 @@ footer p {
     letter-spacing:-.066em;
   }
 
-  .hero-description { font-size:14px; }
-  .hero-visual { min-height:340px; }
-
-  .coffee-sketch {
-    width:96%;
-    left:2%;
-    top:9%;
+  .hero-description {
+    font-size:14px;
   }
 
   .about,.ebook {
@@ -771,14 +719,12 @@ footer p {
   .portrait {
     width:100%;
     aspect-ratio:3 / 4;
-    min-height:0;
-    padding:15px;
+    padding:0;
   }
 
   .portrait-photo {
     width:100%;
     height:100%;
-    max-height:none;
     object-fit:contain;
     object-position:center;
   }
@@ -794,7 +740,9 @@ footer p {
     gap:35px;
   }
 
-  .timeline-year { margin-bottom:16px; }
+  .timeline-year {
+    margin-bottom:16px;
+  }
 
   .principles {
     grid-template-columns:1fr 1fr;
@@ -802,7 +750,9 @@ footer p {
     margin-top:45px;
   }
 
-  .principle span { font-size:25px; }
+  .principle span {
+    font-size:25px;
+  }
 
   .work-grid {
     grid-template-columns:1fr;
@@ -819,8 +769,13 @@ footer p {
     max-height:500px;
   }
 
-  .ebook-price { font-size:43px; }
-  .contact-links { gap:18px; }
+  .ebook-price {
+    font-size:43px;
+  }
+
+  .contact-links {
+    gap:18px;
+  }
 
   footer {
     flex-direction:column;
@@ -830,7 +785,10 @@ footer p {
 }
 
 @media (max-width:380px) {
-  .principles { grid-template-columns:1fr; }
+  .principles {
+    grid-template-columns:1fr;
+  }
+
   .hero-actions,.ebook-actions {
     flex-direction:column;
     align-items:flex-start;
@@ -870,44 +828,16 @@ footer p {
       <a class="button button-outline" href="#contact">Work with me</a>
     </div>
   </div>
-
-  <div class="hero-visual" aria-label="Animated espresso illustration">
-    <svg class="coffee-sketch" viewBox="0 0 520 460" role="img" aria-label="Hand-drawn espresso portafilter pouring coffee into a cup">
-      <path d="M100 95 L290 95 Q310 95 310 115 L310 160 Q310 180 290 180 L100 180 Q80 180 80 160 L80 115 Q80 95 100 95Z"/>
-      <path d="M105 180 L105 205 Q105 220 125 220 L265 220 Q285 220 285 205 L285 180"/>
-      <path d="M150 95 L150 65 Q150 45 170 45 L235 45 Q255 45 255 65 L255 95"/>
-      <path d="M180 45 L180 25 L225 25 L225 45"/>
-      <path d="M195 220 L195 255"/>
-      <path d="M195 255 L210 270 M195 255 L180 270"/>
-      <path d="M310 125 L370 125 Q385 125 395 140 L440 195 Q450 210 435 220 L420 230 Q405 238 395 222 L350 170 L310 170"/>
-      <path class="detail" d="M100 112 L290 112 M100 160 L290 160"/>
-      <path class="detail" d="M125 125 L265 125 M125 145 L265 145"/>
-      <circle class="detail" cx="125" cy="95" r="5"/>
-      <circle class="detail" cx="265" cy="95" r="5"/>
-      <path class="coffee-flow" d="M195 275 C190 300 205 315 195 340 C190 355 200 365 195 380"/>
-      <path d="M115 365 L275 365 L260 425 Q255 440 240 440 L150 440 Q135 440 130 425 Z"/>
-      <path d="M275 380 L310 380 Q340 380 335 405 Q330 430 265 420"/>
-      <path d="M135 385 L265 385"/>
-      <path class="cup-coffee" d="M135 370 L270 370 L265 385 L140 385 Z"/>
-      <path class="detail" d="M150 410 Q195 420 245 410"/>
-      <path class="detail" d="M150 340 Q135 320 150 300 Q165 280 150 265"/>
-      <path class="detail" d="M235 340 Q220 320 235 300 Q250 280 235 265"/>
-      <ellipse class="detail" cx="390" cy="315" rx="17" ry="25" transform="rotate(35 390 315)"/>
-      <path class="detail" d="M378 295 Q400 315 402 335"/>
-    </svg>
-    <span class="visual-caption">Coffee is a craft · Learn every detail</span>
-  </div>
 </section>
 
 <section class="about" id="about">
-  <div class="portrait" aria-label="Portrait of Ali">
+  <div class="portrait">
     <img
       class="portrait-photo"
       src="4E08865C-CC95-4854-82BC-7AEB7A99DEAE.jpeg"
       alt="Ali at a café"
       loading="eager"
     />
-    <span class="portrait-label">Findalii · Coffee &amp; mindset</span>
   </div>
 
   <div>
@@ -954,25 +884,40 @@ footer p {
       <div class="timeline-year">2019</div>
       <h3>Soren Specialty Coffee</h3>
       <p class="timeline-location">Saudi Arabia</p>
-      <ul><li>Social media manager</li><li>Senior barista</li></ul>
+      <ul>
+        <li>Social media manager</li>
+        <li>Senior barista</li>
+      </ul>
     </article>
+
     <article class="timeline-item">
       <div class="timeline-year">2023</div>
       <h3>Wayz Specialty Coffee</h3>
       <p class="timeline-location">Saudi Arabia</p>
-      <ul><li>Social media manager</li><li>Head barista</li><li>Assistant supervisor</li></ul>
+      <ul>
+        <li>Social media manager</li>
+        <li>Head barista</li>
+        <li>Assistant supervisor</li>
+      </ul>
     </article>
+
     <article class="timeline-item">
       <div class="timeline-year">2025</div>
       <h3>Hundred Coffee</h3>
       <p class="timeline-location">Qatar</p>
-      <ul><li>Head barista</li></ul>
+      <ul>
+        <li>Head barista</li>
+      </ul>
     </article>
+
     <article class="timeline-item">
       <div class="timeline-year">2026</div>
       <h3>KB Specialty Coffee</h3>
       <p class="timeline-location">Kuwait</p>
-      <ul><li>Head barista</li><li>Social media manager</li></ul>
+      <ul>
+        <li>Head barista</li>
+        <li>Social media manager</li>
+      </ul>
     </article>
   </div>
 </section>
@@ -983,10 +928,22 @@ footer p {
   <p class="body-copy">I teach both, starting from the fundamentals.</p>
 
   <div class="principles">
-    <div class="principle"><span>Skill is the key.</span><p>Build the fundamentals and keep improving your technique.</p></div>
-    <div class="principle"><span>Mindset makes the professional.</span><p>Develop the thinking that supports your work.</p></div>
-    <div class="principle"><span>Know coffee first.</span><p>Understand coffee before you chase recipes.</p></div>
-    <div class="principle"><span>Espresso builds confidence.</span><p>Learn to dial in with purpose and consistency.</p></div>
+    <div class="principle">
+      <span>Skill is the key.</span>
+      <p>Build the fundamentals and keep improving your technique.</p>
+    </div>
+    <div class="principle">
+      <span>Mindset makes the professional.</span>
+      <p>Develop the thinking that supports your work.</p>
+    </div>
+    <div class="principle">
+      <span>Know coffee first.</span>
+      <p>Understand coffee before you chase recipes.</p>
+    </div>
+    <div class="principle">
+      <span>Espresso builds confidence.</span>
+      <p>Learn to dial in with purpose and consistency.</p>
+    </div>
   </div>
 </section>
 
@@ -1004,11 +961,13 @@ footer p {
       <p>Espresso and dial-in, manual brewing and extraction, sensory skills and coffee science, for baristas at any level.</p>
       <a href="#contact">Ask about training →</a>
     </article>
+
     <article class="work-card">
       <h3>Brand collaborations</h3>
       <p>Content and education partnerships with coffee brands, cafés and roasters.</p>
       <a href="#contact">Start a collaboration →</a>
     </article>
+
     <article class="work-card">
       <h3>Free lessons</h3>
       <p>Short coffee lessons and behind-the-bar work, shared through my social media channels.</p>
@@ -1036,9 +995,13 @@ footer p {
       A practical guide to developing your skills, understanding
       coffee and building the mindset of a professional barista.
     </p>
+
     <div class="ebook-price">$19.95</div>
     <p class="ebook-note">Instant PDF access. Physical copies coming soon.</p>
-    <div class="ebook-actions"><a class="button" href="#contact">Get instant access</a></div>
+
+    <div class="ebook-actions">
+      <a class="button" href="#contact">Get instant access</a>
+    </div>
 
     <div class="inside">
       <h3>Inside the ebook</h3>
