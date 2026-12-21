@@ -21,13 +21,16 @@ const SESSION_DURATION = 7 * 24 * 60 * 60;
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8" }
+    headers: {
+      "Content-Type": "application/json; charset=utf-8"
+    }
   });
 }
 
 async function sha256(value) {
   const bytes = new TextEncoder().encode(value);
   const hash = await crypto.subtle.digest("SHA-256", bytes);
+
   return Array.from(new Uint8Array(hash))
     .map(b => b.toString(16).padStart(2, "0"))
     .join("");
@@ -35,6 +38,7 @@ async function sha256(value) {
 
 function randomToken() {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
+
   return Array.from(bytes)
     .map(b => b.toString(16).padStart(2, "0"))
     .join("");
@@ -43,6 +47,7 @@ function randomToken() {
 function safeEqual(a, b) {
   const x = new TextEncoder().encode(a);
   const y = new TextEncoder().encode(b);
+
   let difference = x.length ^ y.length;
   const length = Math.max(x.length, y.length);
 
@@ -54,11 +59,18 @@ function safeEqual(a, b) {
 }
 
 async function authenticate(request, env) {
-  const authorization = request.headers.get("Authorization") || "";
-  if (!authorization.startsWith("Bearer ")) return false;
+  const authorization =
+    request.headers.get("Authorization") || "";
+
+  if (!authorization.startsWith("Bearer ")) {
+    return false;
+  }
 
   const token = authorization.slice(7);
-  if (!/^[a-f0-9]{64}$/i.test(token)) return false;
+
+  if (!/^[a-f0-9]{64}$/i.test(token)) {
+    return false;
+  }
 
   const tokenHash = await sha256(token);
   const now = Math.floor(Date.now() / 1000);
@@ -76,18 +88,23 @@ async function handleLogin(request, env) {
   }
 
   if (!env.ADMIN_PASSWORD) {
-    return json({ error: "Admin password is not configured" }, 500);
+    return json({
+      error: "Admin password is not configured"
+    }, 500);
   }
 
   let body;
+
   try {
     body = await request.json();
   } catch {
     return json({ error: "Invalid request" }, 400);
   }
 
-  if (typeof body.password !== "string" ||
-      !safeEqual(body.password, env.ADMIN_PASSWORD)) {
+  if (
+    typeof body.password !== "string" ||
+    !safeEqual(body.password, env.ADMIN_PASSWORD)
+  ) {
     return json({ error: "Incorrect password" }, 401);
   }
 
@@ -98,9 +115,16 @@ async function handleLogin(request, env) {
 
   await env.DB.prepare(
     "INSERT INTO admin_sessions (token_hash, email, expires_at) VALUES (?, ?, ?)"
-  ).bind(tokenHash, "hello@findalii.online", expires).run();
+  ).bind(
+    tokenHash,
+    "hello@findalii.online",
+    expires
+  ).run();
 
-  return json({ token, expiresAt: expires });
+  return json({
+    token,
+    expiresAt: expires
+  });
 }
 
 async function handleContent(request, env) {
@@ -110,6 +134,7 @@ async function handleContent(request, env) {
     ).all();
 
     const content = {};
+
     for (const item of result.results || []) {
       content[item.content_key] = item.content_value;
     }
@@ -119,14 +144,18 @@ async function handleContent(request, env) {
 
   if (request.method === "POST") {
     let body;
+
     try {
       body = await request.json();
     } catch {
       return json({ error: "Invalid request" }, 400);
     }
 
-    if (!body.content || typeof body.content !== "object" ||
-        Array.isArray(body.content)) {
+    if (
+      !body.content ||
+      typeof body.content !== "object" ||
+      Array.isArray(body.content)
+    ) {
       return json({ error: "Invalid content" }, 400);
     }
 
@@ -139,7 +168,8 @@ async function handleContent(request, env) {
 
     for (const [key, value] of updates) {
       await env.DB.prepare(`
-        INSERT INTO site_content (content_key, content_value, updated_at)
+        INSERT INTO site_content
+        (content_key, content_value, updated_at)
         VALUES (?, ?, CURRENT_TIMESTAMP)
         ON CONFLICT(content_key) DO UPDATE SET
           content_value = excluded.content_value,
@@ -147,7 +177,10 @@ async function handleContent(request, env) {
       `).bind(key, value).run();
     }
 
-    return json({ success: true, saved: updates.length });
+    return json({
+      success: true,
+      saved: updates.length
+    });
   }
 
   return json({ error: "Method not allowed" }, 405);
@@ -176,19 +209,29 @@ async function handleMedia(request, env) {
   const extension = allowedTypes[file.type];
 
   if (!extension) {
-    return json({ error: "Only JPG, PNG, WebP and GIF images are allowed" }, 415);
+    return json({
+      error: "Only JPG, PNG, WebP and GIF images are allowed"
+    }, 415);
   }
 
   if (file.size > MAX_IMAGE_SIZE) {
-    return json({ error: "Image must be smaller than 8 MB" }, 413);
+    return json({
+      error: "Image must be smaller than 8 MB"
+    }, 413);
   }
 
   const id = crypto.randomUUID();
   const key = `uploads/${id}.${extension}`;
 
-  await env.MEDIA.put(key, await file.arrayBuffer(), {
-    httpMetadata: { contentType: file.type }
-  });
+  await env.MEDIA.put(
+    key,
+    await file.arrayBuffer(),
+    {
+      httpMetadata: {
+        contentType: file.type
+      }
+    }
+  );
 
   await env.DB.prepare(`
     INSERT INTO media_assets
@@ -200,7 +243,9 @@ async function handleMedia(request, env) {
     key,
     file.type,
     file.size,
-    typeof altText === "string" ? altText.slice(0, 500) : ""
+    typeof altText === "string"
+      ? altText.slice(0, 500)
+      : ""
   ).run();
 
   return json({
@@ -210,14 +255,107 @@ async function handleMedia(request, env) {
   });
 }
 
+async function handleCollaboration(request, env) {
+  if (request.method !== "POST") {
+    return json({ error: "Method not allowed" }, 405);
+  }
+
+  if (!env.RESEND_API_KEY) {
+    return json({
+      error: "Email service is not configured"
+    }, 500);
+  }
+
+  const origin = request.headers.get("Origin");
+
+  if (origin && origin !== "https://findalii.online") {
+    return json({ error: "Invalid origin" }, 403);
+  }
+
+  let body;
+
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "Invalid request" }, 400);
+  }
+
+  // Spam protection: hidden honeypot field.
+  if (body.website) {
+    return json({ success: true });
+  }
+
+  const name = String(body.name || "").trim().slice(0, 120);
+  const email = String(body.email || "").trim().slice(0, 254);
+  const instagram = String(body.instagram || "").trim().slice(0, 120);
+  const company = String(body.company || "").trim().slice(0, 150);
+  const type = String(body.type || "").trim().slice(0, 100);
+  const message = String(body.message || "").trim().slice(0, 5000);
+
+  if (!name || !email || !type || !message) {
+    return json({
+      error: "Please complete all required fields."
+    }, 400);
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({
+      error: "Please enter a valid email address."
+    }, 400);
+  }
+
+  const emailResponse = await fetch(
+    "https://api.resend.com/emails",
+    {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: "Findalii Website <website@findalii.online>",
+        to: ["hello@findalii.online"],
+        reply_to: email,
+        subject: `Collaboration request: ${type}`,
+        text: [
+          "NEW COLLABORATION REQUEST",
+          "",
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Instagram: ${instagram || "Not provided"}`,
+          `Company / Brand: ${company || "Not provided"}`,
+          `Collaboration type: ${type}`,
+          "",
+          "MESSAGE:",
+          message
+        ].join("\n")
+      })
+    }
+  );
+
+  if (!emailResponse.ok) {
+    return json({
+      error: "Your message could not be sent. Please try again."
+    }, 502);
+  }
+
+  return json({ success: true });
+}
+
 async function serveMedia(request, env, url) {
-  if (request.method !== "GET" && request.method !== "HEAD") {
+  if (
+    request.method !== "GET" &&
+    request.method !== "HEAD"
+  ) {
     return json({ error: "Method not allowed" }, 405);
   }
 
   let key;
+
   try {
-    key = decodeURIComponent(url.pathname.slice("/media/".length));
+    key = decodeURIComponent(
+      url.pathname.slice("/media/".length)
+    );
   } catch {
     return json({ error: "Invalid image path" }, 400);
   }
@@ -227,11 +365,18 @@ async function serveMedia(request, env, url) {
   }
 
   const object = await env.MEDIA.get(key);
-  if (!object) return json({ error: "Image not found" }, 404);
+
+  if (!object) {
+    return json({ error: "Image not found" }, 404);
+  }
 
   const headers = new Headers();
+
   object.writeHttpMetadata(headers);
-  headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  headers.set(
+    "Cache-Control",
+    "public, max-age=31536000, immutable"
+  );
   headers.set("X-Content-Type-Options", "nosniff");
 
   return new Response(
@@ -249,9 +394,15 @@ export default {
         return await serveMedia(request, env, url);
       }
 
-      if (url.pathname === "/admin" || url.pathname === "/admin/") {
+      if (
+        url.pathname === "/admin" ||
+        url.pathname === "/admin/"
+      ) {
         return env.ASSETS.fetch(
-          new Request(new URL("/admin.html", url), request)
+          new Request(
+            new URL("/admin.html", url),
+            request
+          )
         );
       }
 
@@ -262,12 +413,17 @@ export default {
 
         if (url.pathname === "/api/logout") {
           if (request.method !== "POST") {
-            return json({ error: "Method not allowed" }, 405);
+            return json({
+              error: "Method not allowed"
+            }, 405);
           }
 
-          const authorization = request.headers.get("Authorization") || "";
+          const authorization =
+            request.headers.get("Authorization") || "";
+
           if (authorization.startsWith("Bearer ")) {
             const token = authorization.slice(7);
+
             if (/^[a-f0-9]{64}$/i.test(token)) {
               await env.DB.prepare(
                 "DELETE FROM admin_sessions WHERE token_hash = ?"
@@ -278,10 +434,21 @@ export default {
           return json({ success: true });
         }
 
-        if (url.pathname === "/api/content" ||
-            url.pathname === "/api/media") {
+        if (url.pathname === "/api/collaboration") {
+          return await handleCollaboration(request, env);
+        }
+
+        if (
+          url.pathname === "/api/content" ||
+          url.pathname === "/api/media"
+        ) {
           const session = await authenticate(request, env);
-          if (!session) return json({ error: "Unauthorized. Please sign in again." }, 401);
+
+          if (!session) {
+            return json({
+              error: "Unauthorized. Please sign in again."
+            }, 401);
+          }
 
           if (url.pathname === "/api/content") {
             return await handleContent(request, env);
@@ -290,12 +457,19 @@ export default {
           return await handleMedia(request, env);
         }
 
-        return json({ error: "API endpoint not found" }, 404);
+        return json({
+          error: "API endpoint not found"
+        }, 404);
       }
 
       return env.ASSETS.fetch(request);
+
     } catch (error) {
-      return json({ error: "Server error. Please try again." }, 500);
+      console.error("Worker error:", error);
+
+      return json({
+        error: "Server error. Please try again."
+      }, 500);
     }
   }
 };
