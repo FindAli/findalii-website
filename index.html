@@ -730,6 +730,18 @@ footer p{
   font-size:10px;
 }
 
+.footer-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+}
+
+.footer-credit{
+  color:rgba(255,255,255,.9);
+  font-size:10px;
+}
+
 /* TABLET */
 
 @media(max-width:1000px){
@@ -1092,8 +1104,6 @@ footer p{
 
     <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 
-      <!-- Simplified map shapes -->
-
       <path class="map-land" d="M52 95 L89 67 135 78 158 105 190 103 214 131 204 160 225 186 213 221 232 252 213 283 198 321 175 356 151 338 139 303 117 281 111 248 83 224 91 194 69 165 52 132Z"/>
 
       <path class="map-land" d="M240 60 L280 42 318 54 342 83 369 91 386 119 371 145 346 157 325 184 302 177 280 153 253 143 233 113Z"/>
@@ -1112,13 +1122,9 @@ footer p{
       <text class="map-region" x="530" y="55">MIDDLE EAST</text>
       <text class="map-region" x="247" y="350">INDIAN OCEAN</text>
 
-      <!-- Connecting route -->
-
       <path class="map-route-shadow" d="M180 285 C225 230 290 190 360 180 S465 185 495 170 S530 150 565 135"/>
 
       <path class="map-route" d="M180 285 C225 230 290 190 360 180 S465 185 495 170 S530 150 565 135"/>
-
-      <!-- Rwanda -->
 
       <g>
         <circle class="map-pin-halo" cx="180" cy="285" r="18"/>
@@ -1128,8 +1134,6 @@ footer p{
         <text class="map-stop-detail" x="145" y="337">Where it began</text>
       </g>
 
-      <!-- Saudi Arabia -->
-
       <g>
         <circle class="map-pin-halo" cx="360" cy="180" r="18"/>
         <circle class="map-pin" cx="360" cy="180" r="8"/>
@@ -1138,8 +1142,6 @@ footer p{
         <text class="map-stop-detail" x="302" y="160">A new chapter</text>
       </g>
 
-      <!-- Qatar -->
-
       <g>
         <circle class="map-pin-halo" cx="495" cy="170" r="18"/>
         <circle class="map-pin" cx="495" cy="170" r="8"/>
@@ -1147,8 +1149,6 @@ footer p{
         <text class="map-stop-label" x="468" y="207">QATAR</text>
         <text class="map-stop-detail" x="468" y="222">New experiences</text>
       </g>
-
-      <!-- Kuwait -->
 
       <g>
         <circle class="map-pin-halo" cx="565" cy="135" r="18"/>
@@ -1456,7 +1456,12 @@ footer p{
 
 <footer>
   <a class="logo" href="#home">Findalii</a>
-  <p>© 2026 Findalii · Specialty Coffee</p>
+
+  <div class="footer-meta">
+    <p class="footer-credit">Designed &amp; developed by Findalii</p>
+    <p>© 2026 Findalii · Specialty Coffee</p>
+  </div>
+
   <p>BrewsbyAli · Brew better. Think deeper.</p>
 </footer>
 
