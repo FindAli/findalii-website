@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -739,11 +738,6 @@ footer p{
   gap:4px;
 }
 
-.footer-credit{
-  color:rgba(255,255,255,.9);
-  font-size:10px;
-}
-
 /* FORMS AND MODALS */
 
 .modal-overlay{
@@ -847,8 +841,7 @@ footer p{
 
 .form-submit:disabled{
   opacity:.6;
-  cursor:wait;
-}
+  cursor:wait;}
 
 .form-status{
   min-height:20px;
@@ -1067,6 +1060,221 @@ footer p{
     transition:none!important;
     animation:none!important;
   }
+}
+
+/* FINDALII LIQUID GLASS SYSTEM */
+
+:root{
+  --glass-light:rgba(255,255,255,.48);
+  --glass-light-strong:rgba(255,255,255,.66);
+  --glass-dark:rgba(255,255,255,.10);
+  --glass-border:rgba(255,255,255,.48);
+  --glass-shadow:0 16px 45px rgba(36,29,25,.09),inset 0 1px 0 rgba(255,255,255,.65);
+  --glass-blur:blur(18px) saturate(145%);
+}
+
+header,
+.expertise-card,
+.principle,
+.social-card,
+.modal-panel,
+.form-field input,
+.form-field select,
+.form-field textarea{
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow);
+}
+
+header{
+  background:rgba(245,240,232,.72);
+  border-bottom:1px solid rgba(255,255,255,.62);
+  box-shadow:0 8px 28px rgba(36,29,25,.055),inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+nav .nav-cta{
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:0 7px 20px rgba(104,25,29,.18),inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+.button{
+  border-radius:999px;
+  box-shadow:0 8px 22px rgba(104,25,29,.13),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease;
+}
+
+.button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 27px rgba(104,25,29,.19),inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+.button-light{
+  background:rgba(255,255,255,.34);
+  border-color:rgba(36,29,25,.2);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 7px 22px rgba(36,29,25,.055);
+}
+
+.expertise-grid{
+  gap:12px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:26px;
+  background:rgba(255,255,255,.25);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow);
+}
+
+.expertise-card,
+.principle,
+.social-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:20px;
+  background:rgba(255,255,255,.42);
+  box-shadow:0 12px 32px rgba(36,29,25,.055),inset 0 1px 0 rgba(255,255,255,.78);
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+
+.expertise-card::before,
+.principle::before,
+.social-card::before,
+.service-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.42),transparent 48%);
+  opacity:.8;
+}
+
+.expertise-card:hover,
+.principle:hover,
+.social-card:hover{
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.62);
+  box-shadow:0 18px 38px rgba(36,29,25,.10),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.service-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;
+  background:rgba(255,255,255,.105);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 15px 38px rgba(20,10,10,.13),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+
+.service-card:hover{
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.15);
+  border-color:rgba(255,255,255,.4);
+}
+
+.product-visual img{
+  filter:drop-shadow(0 22px 28px rgba(36,29,25,.14));
+}
+
+.contact{
+  position:relative;
+  isolation:isolate;
+}
+
+.contact::before,
+.journey::before,
+.services::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.16),transparent 36%),
+    radial-gradient(ellipse at 88% 90%,rgba(255,255,255,.10),transparent 34%);
+}
+
+.contact .button,
+.contact .button-outline{
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+  backdrop-filter:blur(16px) saturate(145%);
+  box-shadow:0 10px 28px rgba(30,8,8,.13),inset 0 1px 0 rgba(255,255,255,.48);
+}
+
+.modal-overlay{
+  background:rgba(24,18,16,.48);
+  -webkit-backdrop-filter:blur(14px) saturate(125%);
+  backdrop-filter:blur(14px) saturate(125%);
+}
+
+.modal-panel{
+  border:1px solid rgba(255,255,255,.78);
+  border-radius:26px;
+  background:rgba(251,248,242,.84);
+  box-shadow:0 30px 90px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.modal-close{
+  border-radius:50%;
+  background:rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea{
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:13px;
+  background:rgba(255,255,255,.66);
+  box-shadow:inset 0 1px 3px rgba(36,29,25,.035),0 4px 14px rgba(36,29,25,.035);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  border-color:rgba(139,37,40,.65);
+  background:rgba(255,255,255,.88);
+  box-shadow:0 0 0 3px rgba(139,37,40,.09),inset 0 1px 3px rgba(36,29,25,.025);
+}
+
+footer{
+  border-top:1px solid rgba(255,255,255,.32);
+  box-shadow:0 -8px 30px rgba(36,15,15,.08);
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header{background:rgba(245,240,232,.96)}
+  .expertise-card,.principle,.social-card{background:rgba(255,255,255,.88)}
+  .service-card{background:rgba(255,255,255,.14)}
+  .modal-panel{background:var(--paper)}
+}
+
+@media(max-width:700px){
+  header{
+    background:rgba(245,240,232,.82);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    backdrop-filter:blur(20px) saturate(150%);
+  }
+  .expertise-grid{
+    gap:9px;
+    padding:9px;
+    border-radius:22px;
+  }
+  .expertise-card,.principle,.social-card,.service-card{
+    border-radius:17px;
+  }
+  .button{min-height:48px}
+  .modal-panel{border-radius:24px 24px 18px 18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .button,.expertise-card,.principle,.social-card,.service-card{transition:none}
 }
 </style>
 </head>
