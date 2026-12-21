@@ -210,8 +210,6 @@ section {
   border-top:1px solid var(--line);
 }
 
-/* Full portrait with no frame or border */
-
 .portrait {
   width:100%;
   aspect-ratio:3 / 4;
@@ -413,25 +411,37 @@ section {
   gap:75px;
 }
 
+/* Ebook image without an added frame or background */
+
 .ebook-cover {
   width:100%;
-  min-height:520px;
-  padding:25px;
-  background:var(--black);
+  min-height:0;
+  padding:0;
+  margin:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
   display:flex;
   align-items:center;
   justify-content:center;
   position:relative;
-  overflow:hidden;
+  overflow:visible;
 }
 
 .ebook-cover-image {
   display:block;
   width:100%;
-  height:100%;
-  max-height:650px;
+  height:auto;
+  max-height:none;
   object-fit:contain;
   object-position:center;
+  padding:0;
+  margin:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
 }
 
 .ebook-content h2 {
@@ -760,13 +770,22 @@ footer p {
     margin-top:45px;
   }
 
+  /* Keep ebook cover free of mobile frame and padding */
+
   .ebook-cover {
-    min-height:410px;
-    padding:20px;
+    min-height:0;
+    padding:0;
+    background:transparent;
   }
 
   .ebook-cover-image {
-    max-height:500px;
+    width:100%;
+    height:auto;
+    max-height:none;
+    padding:0;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
   }
 
   .ebook-price {
