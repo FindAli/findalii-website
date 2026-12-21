@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,8 +57,6 @@ header {
   letter-spacing:-.075em;
   white-space:nowrap;
 }
-
-/* DESKTOP NAVIGATION */
 
 .menu-toggle { display:none; }
 
@@ -283,12 +280,14 @@ section { padding:var(--space) var(--side); }
 }
 
 .portrait {
-  min-height:550px;
+  width:100%;
+  aspect-ratio:3 / 4;
+  min-height:0;
   background:var(--indigo);
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:25px;
+  padding:20px;
   position:relative;
   overflow:hidden;
   isolation:isolate;
@@ -306,7 +305,7 @@ section { padding:var(--space) var(--side); }
   z-index:-1;
 }
 
-/* YOUR PORTRAIT */
+/* UPDATED PORTRAIT */
 
 .portrait-photo {
   display:block;
@@ -314,9 +313,9 @@ section { padding:var(--space) var(--side); }
   z-index:1;
   width:100%;
   height:100%;
-  max-height:650px;
+  max-height:none;
   object-fit:contain;
-  object-position:center bottom;
+  object-position:center;
 }
 
 .portrait-label {
@@ -487,6 +486,7 @@ section { padding:var(--space) var(--side); }
 }
 
 .ebook-cover {
+  width:100%;
   min-height:520px;
   padding:25px;
   background:var(--black);
@@ -497,7 +497,7 @@ section { padding:var(--space) var(--side); }
   overflow:hidden;
 }
 
-/* YOUR ACTUAL BOOK COVER */
+/* UPDATED ACTUAL BOOK COVER */
 
 .ebook-cover-image {
   display:block;
@@ -769,11 +769,18 @@ footer p {
   }
 
   .portrait {
-    min-height:390px;
+    width:100%;
+    aspect-ratio:3 / 4;
+    min-height:0;
+    padding:15px;
   }
 
   .portrait-photo {
-    max-height:480px;
+    width:100%;
+    height:100%;
+    max-height:none;
+    object-fit:contain;
+    object-position:center;
   }
 
   .journey-intro {
@@ -896,8 +903,9 @@ footer p {
   <div class="portrait" aria-label="Portrait of Ali">
     <img
       class="portrait-photo"
-      src="4E08865C-CC95-4854-82BC-7AEB7A99DEAE.png"
+      src="4E08865C-CC95-4854-82BC-7AEB7A99DEAE.jpeg"
       alt="Ali at a café"
+      loading="eager"
     />
     <span class="portrait-label">Findalii · Coffee &amp; mindset</span>
   </div>
@@ -1014,8 +1022,9 @@ footer p {
   <div class="ebook-cover">
     <img
       class="ebook-cover-image"
-      src="BB4875E1-C531-422E-AA24-EC8C8692627B.png"
+      src="02FFB511-C304-4327-B312-5CE17596B7A3.jpeg"
       alt="The Barista’s Mindset book cover"
+      loading="eager"
     />
   </div>
 
