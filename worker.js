@@ -1,3 +1,4 @@
+
 const CONTENT_KEYS = [
   "hero_eyebrow",
   "hero_title",
@@ -21,7 +22,8 @@ function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
-      "Content-Type": "application/json; charset=utf-8"
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
     }
   });
 }
@@ -57,6 +59,8 @@ function safeEqual(a, b) {
   return difference === 0;
 }
 
+/* AUTHENTICATION */
+
 async function authenticate(request, env) {
   const authorization =
     request.headers.get("Authorization") || "";
@@ -74,12 +78,39 @@ async function authenticate(request, env) {
   const tokenHash = await sha256(token);
   const now = Math.floor(Date.now() / 1000);
 
-  const session = await env.DB.prepare(
-    "SELECT email FROM admin_sessions WHERE token_hash = ? AND expires_at > ?"
-  ).bind(tokenHash, now).first();
+  const session = await env.DB.prepare(`
+    SELECT email
+    FROM admin_sessions
+    WHERE token_hash = ?
+      AND expires_at > ?
+  `).bind(tokenHash, now).first();
 
   return session || false;
 }
+
+/* ACTIVITY LOGGING */
+
+async function logActivity(env, {
+  actorEmail = "system",
+  action,
+  entityType,
+  entityId = null,
+  details = {}
+}) {
+  await env.DB.prepare(`
+    INSERT INTO activity_logs
+    (actor_email, action, entity_type, entity_id, details_json)
+    VALUES (?, ?, ?, ?, ?)
+  `).bind(
+    actorEmail,
+    action,
+    entityType,
+    entityId,
+    JSON.stringify(details)
+  ).run();
+}
+
+/* LOGIN */
 
 async function handleLogin(request, env) {
   if (request.method !== "POST") {
@@ -112,13 +143,21 @@ async function handleLogin(request, env) {
   const now = Math.floor(Date.now() / 1000);
   const expires = now + SESSION_DURATION;
 
-  await env.DB.prepare(
-    "INSERT INTO admin_sessions (token_hash, email, expires_at) VALUES (?, ?, ?)"
-  ).bind(
+  await env.DB.prepare(`
+    INSERT INTO admin_sessions
+    (token_hash, email, expires_at)
+    VALUES (?, ?, ?)
+  `).bind(
     tokenHash,
     "hello@findalii.online",
     expires
   ).run();
+
+  await logActivity(env, {
+    actorEmail: "hello@findalii.online",
+    action: "admin.login",
+    entityType: "admin_session"
+  });
 
   return json({
     token,
@@ -126,11 +165,14 @@ async function handleLogin(request, env) {
   });
 }
 
-async function handleContent(request, env) {
+/* WEBSITE CONTENT */
+
+async function handleContent(request, env, session) {
   if (request.method === "GET") {
-    const result = await env.DB.prepare(
-      "SELECT content_key, content_value FROM site_content"
-    ).all();
+    const result = await env.DB.prepare(`
+      SELECT content_key, content_value
+      FROM site_content
+    `).all();
 
     const content = {};
 
@@ -176,6 +218,17 @@ async function handleContent(request, env) {
       `).bind(key, value).run();
     }
 
+    if (updates.length > 0) {
+      await logActivity(env, {
+        actorEmail: session.email,
+        action: "content.updated",
+        entityType: "site_content",
+        details: {
+          updatedKeys: updates.map(([key]) => key)
+        }
+      });
+    }
+
     return json({
       success: true,
       saved: updates.length
@@ -185,12 +238,21 @@ async function handleContent(request, env) {
   return json({ error: "Method not allowed" }, 405);
 }
 
-async function handleMedia(request, env) {
+/* MEDIA UPLOAD */
+
+async function handleMedia(request, env, session) {
   if (request.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
   }
 
-  const form = await request.formData();
+  let form;
+
+  try {
+    form = await request.formData();
+  } catch {
+    return json({ error: "Invalid upload" }, 400);
+  }
+
   const file = form.get("file");
   const altText = form.get("alt_text");
 
@@ -232,20 +294,36 @@ async function handleMedia(request, env) {
     }
   );
 
-  await env.DB.prepare(`
-    INSERT INTO media_assets
-    (id, filename, object_key, content_type, file_size, alt_text)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `).bind(
-    id,
-    file.name || `image.${extension}`,
-    key,
-    file.type,
-    file.size,
-    typeof altText === "string"
-      ? altText.slice(0, 500)
-      : ""
-  ).run();
+  try {
+    await env.DB.prepare(`
+      INSERT INTO media_assets
+      (id, filename, object_key, content_type, file_size, alt_text)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).bind(
+      id,
+      file.name || `image.${extension}`,
+      key,
+      file.type,
+      file.size,
+      typeof altText === "string"
+        ? altText.slice(0, 500)
+        : ""
+    ).run();
+  } catch (error) {
+    await env.MEDIA.delete(key);
+    throw error;
+  }
+
+  await logActivity(env, {
+    actorEmail: session.email,
+    action: "media.uploaded",
+    entityType: "media_asset",
+    entityId: id,
+    details: {
+      filename: file.name || `image.${extension}`,
+      size: file.size
+    }
+  });
 
   return json({
     success: true,
@@ -254,24 +332,19 @@ async function handleMedia(request, env) {
   });
 }
 
-/* CONTACT AND COLLABORATION EMAIL */
+/* COLLABORATION AND CONTACT EMAIL */
 
 async function handleCollaboration(request, env) {
   if (request.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
   }
 
-  if (!env.RESEND_API_KEY) {
-    return json({
-      error: "Email service is not configured"
-    }, 500);
-  }
-
   const origin = request.headers.get("Origin");
 
   if (
     origin &&
-    origin !== "https://findalii.online"
+    origin !== "https://findalii.online" &&
+    origin !== "https://www.findalii.online"
   ) {
     return json({ error: "Invalid origin" }, 403);
   }
@@ -284,7 +357,6 @@ async function handleCollaboration(request, env) {
     return json({ error: "Invalid request" }, 400);
   }
 
-  // Hidden honeypot field for basic spam protection.
   if (body.website) {
     return json({ success: true });
   }
@@ -306,6 +378,49 @@ async function handleCollaboration(request, env) {
     return json({
       error: "Please enter a valid email address."
     }, 400);
+  }
+
+  const enquiryId = crypto.randomUUID();
+
+  await env.DB.prepare(`
+    INSERT INTO collaboration_enquiries
+    (
+      id,
+      name,
+      email,
+      instagram,
+      company,
+      enquiry_type,
+      message,
+      status,
+      email_status
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, 'new', 'pending')
+  `).bind(
+    enquiryId,
+    name,
+    email,
+    instagram,
+    company,
+    type,
+    message
+  ).run();
+
+  await logActivity(env, {
+    action: "enquiry.created",
+    entityType: "collaboration_enquiry",
+    entityId: enquiryId,
+    details: {
+      enquiryType: type
+    }
+  });
+
+  if (!env.RESEND_API_KEY) {
+    return json({
+      success: true,
+      emailStatus: "pending",
+      message: "Your enquiry was received."
+    });
   }
 
   const isGeneralContact = type.startsWith("General contact:");
@@ -333,23 +448,42 @@ async function handleCollaboration(request, env) {
     "Sent from: https://findalii.online"
   ].join("\n");
 
-  const emailResponse = await fetch(
-    "https://api.resend.com/emails",
-    {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        from: "Findalii Website <website@findalii.online>",
-        to: ["hello@findalii.online"],
-        reply_to: email,
-        subject,
-        text: emailText
-      })
-    }
-  );
+  let emailResponse;
+
+  try {
+    emailResponse = await fetch(
+      "https://api.resend.com/emails",
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          from: "Findalii Website <website@findalii.online>",
+          to: ["hello@findalii.online"],
+          reply_to: email,
+          subject,
+          text: emailText
+        })
+      }
+    );
+  } catch (error) {
+    console.error("Resend connection error:", error);
+
+    await env.DB.prepare(`
+      UPDATE collaboration_enquiries
+      SET email_status = 'failed',
+          updated_at = CURRENT_TIMESTAMP
+      WHERE id = ?
+    `).bind(enquiryId).run();
+
+    return json({
+      success: true,
+      emailStatus: "failed",
+      message: "Your enquiry was received, but email delivery failed."
+    });
+  }
 
   if (!emailResponse.ok) {
     const errorText = await emailResponse.text();
@@ -360,12 +494,215 @@ async function handleCollaboration(request, env) {
       errorText
     );
 
+    await env.DB.prepare(`
+      UPDATE collaboration_enquiries
+      SET email_status = 'failed',
+          updated_at = CURRENT_TIMESTAMP
+      WHERE id = ?
+    `).bind(enquiryId).run();
+
+    await logActivity(env, {
+      action: "enquiry.email_failed",
+      entityType: "collaboration_enquiry",
+      entityId: enquiryId,
+      details: {
+        resendStatus: emailResponse.status
+      }
+    });
+
     return json({
-      error: "Your message could not be sent. Please try again."
-    }, 502);
+      success: true,
+      emailStatus: "failed",
+      message: "Your enquiry was received, but email delivery failed."
+    });
   }
 
-  return json({ success: true });
+  let resendId = null;
+
+  try {
+    const sent = await emailResponse.json();
+    resendId = sent.id || null;
+  } catch {}
+
+  await env.DB.prepare(`
+    UPDATE collaboration_enquiries
+    SET email_status = 'sent',
+        resend_id = ?,
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = ?
+  `).bind(resendId, enquiryId).run();
+
+  await logActivity(env, {
+    action: "enquiry.email_sent",
+    entityType: "collaboration_enquiry",
+    entityId: enquiryId
+  });
+
+  return json({
+    success: true,
+    emailStatus: "sent"
+  });
+}
+
+/* ADMIN ENQUIRY INBOX */
+
+async function handleEnquiries(request, env, session) {
+  if (request.method === "GET") {
+    const url = new URL(request.url);
+    const status = url.searchParams.get("status");
+
+    const allowed = [
+      "new",
+      "in_progress",
+      "resolved",
+      "archived"
+    ];
+
+    const limit = Math.min(
+      Math.max(Number(url.searchParams.get("limit")) || 50, 1),
+      100
+    );
+
+    let result;
+
+    if (status && allowed.includes(status)) {
+      result = await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          email,
+          instagram,
+          company,
+          enquiry_type,
+          message,
+          status,
+          email_status,
+          resend_id,
+          created_at,
+          updated_at
+        FROM collaboration_enquiries
+        WHERE status = ?
+        ORDER BY created_at DESC
+        LIMIT ?
+      `).bind(status, limit).all();
+    } else {
+      result = await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          email,
+          instagram,
+          company,
+          enquiry_type,
+          message,
+          status,
+          email_status,
+          resend_id,
+          created_at,
+          updated_at
+        FROM collaboration_enquiries
+        ORDER BY created_at DESC
+        LIMIT ?
+      `).bind(limit).all();
+    }
+
+    return json({
+      enquiries: result.results || []
+    });
+  }
+
+  if (request.method === "PATCH") {
+    let body;
+
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Invalid request" }, 400);
+    }
+
+    const id = typeof body.id === "string" ? body.id : "";
+    const status = typeof body.status === "string" ? body.status : "";
+
+    const allowed = [
+      "new",
+      "in_progress",
+      "resolved",
+      "archived"
+    ];
+
+    if (!id || !allowed.includes(status)) {
+      return json({
+        error: "A valid enquiry ID and status are required"
+      }, 400);
+    }
+
+    const existing = await env.DB.prepare(`
+      SELECT id
+      FROM collaboration_enquiries
+      WHERE id = ?
+    `).bind(id).first();
+
+    if (!existing) {
+      return json({ error: "Enquiry not found" }, 404);
+    }
+
+    await env.DB.prepare(`
+      UPDATE collaboration_enquiries
+      SET status = ?,
+          updated_at = CURRENT_TIMESTAMP
+      WHERE id = ?
+    `).bind(status, id).run();
+
+    await logActivity(env, {
+      actorEmail: session.email,
+      action: "enquiry.status_updated",
+      entityType: "collaboration_enquiry",
+      entityId: id,
+      details: { status }
+    });
+
+    return json({
+      success: true,
+      id,
+      status
+    });
+  }
+
+  return json({ error: "Method not allowed" }, 405);
+}
+
+/* ACTIVITY HISTORY */
+
+async function handleActivity(request, env) {
+  if (request.method !== "GET") {
+    return json({ error: "Method not allowed" }, 405);
+  }
+
+  const limit = Math.min(
+    Math.max(
+      Number(new URL(request.url).searchParams.get("limit")) || 50,
+      1
+    ),
+    100
+  );
+
+  const result = await env.DB.prepare(`
+    SELECT
+      id,
+      actor_email,
+      action,
+      entity_type,
+      entity_id,
+      details_json,
+      created_at
+    FROM activity_logs
+    ORDER BY created_at DESC
+    LIMIT ?
+  `).bind(limit).all();
+
+  return json({
+    activity: result.results || []
+  });
 }
 
 /* PUBLIC MEDIA FILES */
@@ -422,7 +759,6 @@ export default {
     const url = new URL(request.url);
 
     try {
-
       if (url.pathname.startsWith("/media/")) {
         return await serveMedia(request, env, url);
       }
@@ -446,7 +782,6 @@ export default {
         }
 
         if (url.pathname === "/api/logout") {
-
           if (request.method !== "POST") {
             return json({
               error: "Method not allowed"
@@ -460,9 +795,10 @@ export default {
             const token = authorization.slice(7);
 
             if (/^[a-f0-9]{64}$/i.test(token)) {
-              await env.DB.prepare(
-                "DELETE FROM admin_sessions WHERE token_hash = ?"
-              ).bind(await sha256(token)).run();
+              await env.DB.prepare(`
+                DELETE FROM admin_sessions
+                WHERE token_hash = ?
+              `).bind(await sha256(token)).run();
             }
           }
 
@@ -473,11 +809,14 @@ export default {
           return await handleCollaboration(request, env);
         }
 
-        if (
-          url.pathname === "/api/content" ||
-          url.pathname === "/api/media"
-        ) {
+        const protectedEndpoints = [
+          "/api/content",
+          "/api/media",
+          "/api/enquiries",
+          "/api/activity"
+        ];
 
+        if (protectedEndpoints.includes(url.pathname)) {
           const session = await authenticate(request, env);
 
           if (!session) {
@@ -487,10 +826,20 @@ export default {
           }
 
           if (url.pathname === "/api/content") {
-            return await handleContent(request, env);
+            return await handleContent(request, env, session);
           }
 
-          return await handleMedia(request, env);
+          if (url.pathname === "/api/media") {
+            return await handleMedia(request, env, session);
+          }
+
+          if (url.pathname === "/api/enquiries") {
+            return await handleEnquiries(request, env, session);
+          }
+
+          if (url.pathname === "/api/activity") {
+            return await handleActivity(request, env);
+          }
         }
 
         return json({
@@ -501,7 +850,6 @@ export default {
       return env.ASSETS.fetch(request);
 
     } catch (error) {
-
       console.error("Worker error:", error);
 
       return json({
