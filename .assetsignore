@@ -1,0 +1,24 @@
+# Never publish these with the website
+.git
+.git/**
+.github
+.wrangler
+.wrangler/**
+.assetsignore
+.gitignore
+.dev.vars*
+.env*
+node_modules
+package.json
+package-lock.json
+README.md
+worker.js
+wrangler.jsonc
+Untitled*
+# Heavy originals, replaced by hero-portrait.webp and ebook-cover.webp
+quality_restoration_*.png
+02FFB511-*
+116F0DA9-*
+4E08865C-*
+60594429-*
+BB4875E1-*

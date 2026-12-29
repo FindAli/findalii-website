@@ -343,6 +343,7 @@ async function handleCollaboration(request, env) {
 
   if (
     origin &&
+    origin !== new URL(request.url).origin &&
     origin !== "https://findalii.online" &&
     origin !== "https://www.findalii.online"
   ) {
@@ -769,7 +770,7 @@ export default {
       ) {
         return env.ASSETS.fetch(
           new Request(
-            new URL("/admin.html", url),
+            new URL("/admin", url),
             request
           )
         );
