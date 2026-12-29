@@ -1752,6 +1752,90 @@ button.map-stop.is-on,button.map-stop:active{background:rgba(255,255,255,.12)}
   .is-wide .bento-number{font-size:52px}
   .bento-graph{width:76px;height:36px}
 }
+
+/* ===== REAL GLASS: clear body, bright bevelled edge, light sheen ===== */
+:root{
+  --edge:inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.95),inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.6),
+    inset 9px 9px 16px -11px rgba(255,255,255,.95),inset -10px -10px 18px -12px rgba(255,255,255,.7),
+    inset 0 0 26px rgba(255,255,255,.12);
+  --drop:0 22px 44px -12px rgba(40,8,14,.38),0 3px 8px rgba(40,8,14,.12);
+  --sheen:linear-gradient(118deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.1) 22%,transparent 40%,transparent 72%,rgba(255,255,255,.2) 100%);
+}
+header,.hero-card,.hero-card.is-book,.bento-card,.bento-card.is-glass,.bento-card.is-wide,.principle,.social-card,.service-card,.map-panel{
+  border:0;box-shadow:var(--edge),var(--drop);
+  -webkit-backdrop-filter:blur(7px) saturate(165%) brightness(1.06);backdrop-filter:blur(7px) saturate(165%) brightness(1.06);
+}
+.principle::before,.social-card::before,.service-card::before{display:none}
+
+/* light glass, dark text */
+.bento-card,.hero-card.is-book,.principle,.social-card{background:var(--sheen),rgba(255,250,243,.5)}
+.principle,.social-card{background:var(--sheen),rgba(255,250,243,.36)}
+.hero-card.is-book span,.principle p{color:#4B3B37}
+header{background:var(--sheen),rgba(255,250,243,.46);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+@media(hover:hover){
+  .principle:hover,.social-card:hover,.hero-card.is-book:hover{background:var(--sheen),rgba(255,250,243,.62)}
+}
+
+/* dark glass, light text */
+.hero-card,.service-card,.map-panel,.bento-card.is-glass{background:var(--sheen),rgba(90,23,34,.26)}
+.bento-card.is-wide{background:var(--sheen),rgba(67,16,26,.36)}
+.bento-card.is-glass{background:var(--sheen),rgba(67,16,26,.4)}
+.service-card{background:var(--sheen),rgba(42,12,18,.34)}
+.map-panel{background:var(--sheen),rgba(255,255,255,.07)}
+.is-wide,.is-glass,.hero-card:not(.is-book),.service-card{text-shadow:0 1px 10px rgba(40,8,14,.5)}
+.hero-card::after,.bento-go{box-shadow:var(--edge)}
+.bento-go{background:rgba(255,255,255,.3);color:#fff}
+
+/* glass buttons */
+.button-light,.contact .button-outline,.map-shop-actions .button-light,.map-branches button,.map-shop.has-branches>.button{
+  border:0;box-shadow:var(--edge),0 8px 18px -6px rgba(40,8,14,.3);
+}
+.hero .button-light{border:0;background:var(--sheen),rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(7px) saturate(160%);backdrop-filter:blur(7px) saturate(160%)}
+.hero .button-light:hover{background:var(--sheen),rgba(255,255,255,.34);color:#fff}
+.eyebrow{border:0;box-shadow:var(--edge),0 6px 16px -8px rgba(40,8,14,.3)}
+
+/* rings behind the glass */
+.bento,.hero-cards,.social-cards{position:relative;isolation:isolate}
+.bento{gap:10px}
+.bento .ring,.social-cards .ring{z-index:-1}
+.bento .ring{width:118%;left:-16%;top:-7%;transform:rotate(-24deg);filter:drop-shadow(0 30px 40px rgba(67,16,26,.3))}
+.bento .ring-b{width:84%;left:34%;top:46%;transform:rotate(100deg)}
+.social-cards .ring{width:112%;left:-6%;top:-42%;transform:rotate(12deg)}
+.hero .hero-cards .ring{display:none}
+@media(max-width:700px){
+  .bento .ring{width:126%;left:-22%;top:-3%}
+  .bento .ring-b{width:112%;left:12%;top:50%}
+  .hero .hero-cards .ring{display:block;z-index:-1;width:120vw;left:-18vw;right:auto;top:-30vw;transform:rotate(30deg);filter:none}
+  .social-cards .ring{width:104%;left:-2%;top:-52%}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header,.bento-card,.hero-card.is-book,.principle,.social-card{background:#FBF5EC}
+  .hero-card,.service-card,.map-panel,.bento-card.is-glass,.bento-card.is-wide{background:#5A1722}
+}
+
+/* social numbers */
+.social-card.is-wide{grid-column:1/-1}
+.social-card .social-head{display:flex;align-items:center;gap:14px;color:var(--dark)}
+.social-card{gap:22px}
+.social-card .bento-icon{width:50px;height:50px;color:var(--red)}
+.social-stats{display:flex;flex-wrap:wrap;gap:8px 34px}
+.social-card .social-stats>span{display:block;color:#4B3B37;font-size:14px;font-weight:500}
+.social-card .social-stats b{display:block;color:var(--red);font-size:44px;font-weight:600;line-height:1;letter-spacing:-.05em}
+
+/* readable glass */
+.hero-card.is-book{background:var(--sheen),rgba(255,248,238,.74)}
+header{background:var(--sheen),rgba(255,250,243,.6)}
+.service-card a,.bento-card:not(.is-wide):not(.is-glass){text-shadow:none}
+@media(max-width:700px){
+  .social-card{gap:16px}
+  .social-card .bento-icon{width:44px;height:44px}
+  .social-card .social-head{gap:10px}
+  .social-card .social-stats b{font-size:34px}
+  .social-cards .ring{top:0;width:108%;left:-4%}
+}
+.social-card.is-wide{text-shadow:none}
+.social-card .bento-icon{border-color:rgba(90,23,34,.4)}
+@media(max-width:700px){.social-card{padding:18px 15px}.social-card strong{font-size:21px}.social-card.is-wide strong{font-size:27px}.social-card .bento-icon{width:40px;height:40px}}
 </style>
 </head>
 
@@ -1809,6 +1893,7 @@ button.map-stop.is-on,button.map-stop:active{background:rgba(255,255,255,.12)}
     </div>
 
     <div class="hero-cards">
+      <img class="ring" src="glass-ring.webp" width="786" height="826" alt="" aria-hidden="true" loading="lazy">
       <a class="hero-card is-book" href="#ebook">
         <img src="ebook-cover.webp" width="986" height="978" alt="">
         <strong>Barista Mindset</strong>
@@ -1882,6 +1967,8 @@ button.map-stop.is-on,button.map-stop:active{background:rgba(255,255,255,.12)}
   </div>
 
   <div class="bento">
+      <img class="ring" src="glass-ring.webp" width="786" height="826" alt="" aria-hidden="true" loading="lazy">
+      <img class="ring ring-b" src="glass-ring.webp" width="786" height="826" alt="" aria-hidden="true" loading="lazy">
       <a class="bento-card is-wide" href="#journey">
         <span class="bento-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2 2 0 0 1 0 4H16"/><path d="M8.5 6c0-1 .8-1 .8-2M12 6c0-1 .8-1 .8-2"/></svg></span><span class="bento-go" aria-hidden="true">↗&#xFE0E;</span></span>
         <span class="bento-label">Behind the bar</span>
@@ -2294,27 +2381,22 @@ button.map-stop.is-on,button.map-stop:active{background:rgba(255,255,255,.12)}
     </div>
 
     <div class="social-cards">
-
-      <a
-        class="social-card"
-        href="https://www.instagram.com/find.alii/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <strong>Instagram</strong>
-        <span>@find.alii ↗&#xFE0E;</span>
+      <img class="ring" src="glass-ring.webp" width="786" height="826" alt="" aria-hidden="true" loading="lazy">
+      <a class="social-card is-wide" data-social="instagram" href="https://www.instagram.com/find.alii/" target="_blank" rel="noopener noreferrer">
+        <span class="social-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.600" cy="7.400" r=".6" fill="currentColor"/></svg></span><strong>Instagram</strong></span>
+        <span class="social-stats" hidden></span>
+        <span class="social-handle">@find.alii ↗&#xFE0E;</span>
       </a>
-
-      <a
-        class="social-card"
-        href="https://www.youtube.com/@Brewsbyali"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <strong>YouTube</strong>
-        <span>BrewsbyAli ↗&#xFE0E;</span>
+      <a class="social-card" data-social="tiktok" href="https://www.tiktok.com/@find.alii" target="_blank" rel="noopener noreferrer">
+        <span class="social-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 4v10.800a3.400 3.400 0 1 1-3.400-3.400"/><path d="M13.500 4c.3 2.700 2 4.300 4.700 4.500"/></svg></span><strong>TikTok</strong></span>
+        <span class="social-stats" hidden></span>
+        <span class="social-handle">@find.alii ↗&#xFE0E;</span>
       </a>
-
+      <a class="social-card" data-social="youtube" href="https://www.youtube.com/@Brewsbyali" target="_blank" rel="noopener noreferrer">
+        <span class="social-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12" rx="4"/><path d="M10.500 9.500v5l4-2.500z"/></svg></span><strong>YouTube</strong></span>
+        <span class="social-stats" hidden></span>
+        <span class="social-handle">BrewsbyAli ↗&#xFE0E;</span>
+      </a>
     </div>
 
   </div>
@@ -2849,6 +2931,28 @@ button.map-stop.is-on,button.map-stop:active{background:rgba(255,255,255,.12)}
   });
   back.addEventListener("click", close);
   document.addEventListener("keydown", event => { if (event.key === "Escape" && current) close(); });
+})();
+</script>
+<script>
+// Social media numbers: write them here, e.g. followers: "12.4K", views: "1.2M".
+// Anything left empty stays hidden on the site.
+(() => {
+  const numbers = {
+    instagram: { followers: "", views: "" },
+    tiktok: { followers: "", views: "" },
+    youtube: { subscribers: "", views: "" }
+  };
+  Object.entries(numbers).forEach(([name, values]) => {
+    const box = document.querySelector(`[data-social="${name}"] .social-stats`);
+    Object.entries(values).forEach(([label, value]) => {
+      if (!value) return;
+      const item = document.createElement("span"), number = document.createElement("b");
+      number.textContent = value;
+      item.append(number, label);
+      box.append(item);
+      box.hidden = false;
+    });
+  });
 })();
 </script>
 </body>
