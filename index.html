@@ -1291,6 +1291,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--marigold);outline-o
 
 .copy + .button{margin-top:24px}
 
+/* Marigold actions, burgundy headlines */
+.hero h1,.hero h1 span,.intro h2,.expertise h2,.product-content h2{color:var(--red)}
+.button:not(.button-light):not(.button-outline),
+.contact .button:not(.button-outline),
+nav .nav-cta{
+  background:var(--marigold);
+  border-color:var(--marigold);
+  color:var(--dark);
+  box-shadow:0 8px 22px rgba(42,32,32,.14);
+}
+.button:not(.button-light):not(.button-outline):hover,
+.contact .button:not(.button-outline):hover,
+nav .nav-cta:hover{
+  background:#E0921C;
+  border-color:#E0921C;
+  color:var(--dark);
+}
+nav .nav-cta{border-radius:999px}
+
 .menu-toggle{display:none}
 
 @media(max-width:700px){
