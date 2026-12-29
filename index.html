@@ -1420,8 +1420,8 @@ nav .nav-cta{padding:12px 20px}
   -webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);
   color:#fff;font-size:14px;line-height:1.4;transition:transform .25s ease,background .25s ease;
 }
-.hero-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.2)}
-.hero-card::after{content:"↗";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:14px}
+@media(hover:hover){.hero-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.2)}}
+.hero-card::after{content:"↗\FE0E";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:14px}
 .hero-card strong{display:block;margin-bottom:4px;font-size:18px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
 .hero-card span{color:rgba(255,255,255,.86)}
 .hero-card.is-book{min-height:212px;background:#F8F2E9;color:var(--dark)}
@@ -1434,7 +1434,8 @@ nav .nav-cta{padding:12px 20px}
 /* about */
 .intro{background:transparent;border:0}
 .intro-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,100px);align-items:center;max-width:1300px;margin:auto}
-.intro-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.intro-photo{overflow:hidden;aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(180deg,#F6C878 0%,#E39A3C 48%,#7A2A2B 100%);display:flex;align-items:flex-end}
+.intro-photo img{width:100%;height:92%;object-fit:cover;object-position:50% 0}
 .intro-content h2{margin-bottom:26px}
 .intro .eyebrow{color:var(--red)}
 .intro-signature{font-size:15px}
@@ -1540,7 +1541,7 @@ footer p{font-size:13px}
   .hero-card.is-book strong{padding-right:34px}
 
   .intro-layout{grid-template-columns:1fr;gap:30px}
-  .intro-photo img{aspect-ratio:1;object-position:center 30%}
+  .intro-photo{aspect-ratio:1}
   .intro-content h2,.product-content h2{font-size:clamp(38px,10.4vw,52px)}
   .expertise .section-heading,.services-heading{text-align:left}
   .section-heading .copy,.services-heading .copy{margin-left:0}
@@ -1652,7 +1653,7 @@ footer p{font-size:13px}
   <div class="intro-layout">
 
     <div class="intro-photo">
-      <img src="about-ali.webp" width="880" height="1100" loading="lazy" alt="Ali preparing a pour-over coffee">
+      <img src="hero-ali.webp" width="1143" height="1322" loading="lazy" alt="Ali smiling with his arms crossed">
     </div>
 
     <div class="intro-content">
@@ -1995,7 +1996,7 @@ footer p{font-size:13px}
         your skills behind the bar? Get in touch to discuss training
         and educational opportunities.
       </p>
-      <a href="#contact" data-open-contact data-subject="Barista education">Discuss training →</a>
+      <a href="#contact" data-open-contact data-subject="Barista education">Discuss training →&#xFE0E;</a>
     </article>
 
     <article class="service-card">
@@ -2004,7 +2005,7 @@ footer p{font-size:13px}
         Work together on coffee education, product storytelling
         and content that connects coffee brands with their audience.
       </p>
-      <a href="#contact" data-open-collaboration data-type="Brand collaboration">Discuss a partnership →</a>
+      <a href="#contact" data-open-collaboration data-type="Brand collaboration">Discuss a partnership →&#xFE0E;</a>
     </article>
 
     <article class="service-card">
@@ -2013,7 +2014,7 @@ footer p{font-size:13px}
         Create useful coffee content for people who want to learn
         more about specialty coffee, equipment and the craft.
       </p>
-      <a href="#contact" data-open-collaboration data-type="Content partnership">Start a conversation →</a>
+      <a href="#contact" data-open-collaboration data-type="Content partnership">Start a conversation →&#xFE0E;</a>
     </article>
 
   </div>
@@ -2055,7 +2056,7 @@ footer p{font-size:13px}
         rel="noopener noreferrer"
       >
         <strong>Instagram</strong>
-        <span>@find.alii ↗</span>
+        <span>@find.alii ↗&#xFE0E;</span>
       </a>
 
       <a
@@ -2065,7 +2066,7 @@ footer p{font-size:13px}
         rel="noopener noreferrer"
       >
         <strong>YouTube</strong>
-        <span>BrewsbyAli ↗</span>
+        <span>BrewsbyAli ↗&#xFE0E;</span>
       </a>
 
     </div>
