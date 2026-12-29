@@ -1836,6 +1836,19 @@ header{background:var(--sheen),rgba(255,250,243,.6)}
 .social-card.is-wide{text-shadow:none}
 .social-card .bento-icon{border-color:rgba(90,23,34,.4)}
 @media(max-width:700px){.social-card{padding:18px 15px}.social-card strong{font-size:21px}.social-card.is-wide strong{font-size:27px}.social-card .bento-icon{width:40px;height:40px}}
+.social-note{grid-column:1/-1;margin-top:6px;color:var(--muted);font-size:14px}
+.social-card.is-wide .social-stats{gap:14px 44px}
+.social-card.is-wide .social-stats>span:first-child b{font-size:68px}
+.social-card.is-wide .social-stats{align-items:flex-end}
+.social-card{background:var(--sheen),rgba(255,250,243,.52)}
+@media(max-width:700px){
+  .social-card.is-wide .social-stats{gap:14px 26px}
+  .social-card.is-wide .social-stats>span:first-child{flex-basis:100%}
+  .social-card.is-wide .social-stats>span:first-child b{font-size:60px}
+  .social-note{padding:6px 16px;margin-top:4px;justify-self:start;border-radius:999px;background:rgba(248,242,233,.88);color:#4B3B37}
+}
+.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.bento-graph{flex:0 1 92px;min-width:0}
 </style>
 </head>
 
@@ -1985,9 +1998,9 @@ header{background:var(--sheen),rgba(255,250,243,.6)}
         <span class="bento-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s6-5.4 6-10.2A6 6 0 0 0 6 10.300c0 4.800 6 10.200 6 10.200z"/><circle cx="12" cy="10.300" r="2.200"/></svg></span><span class="bento-label">Countries<br>worked in</span></span>
         <span class="bento-foot"><span class="bento-number">3</span><svg class="bento-graph" viewBox="0 0 92 44" aria-hidden="true"><path d="M4 38C16 38 18 12 32 12s14 18 26 18S70 8 84 8" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="32" cy="12" r="4" fill="currentColor"/><circle cx="58" cy="30" r="4" fill="currentColor"/><circle cx="84" cy="8" r="4" fill="currentColor"/></svg></span>
       </a>
-      <a class="bento-card is-glass" href="#expertise">
-        <span class="bento-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="5.500" ry="8" transform="rotate(35 12 12)"/><path d="M16.300 5.700c-1.300 3.600-5 3.300-5.200 6.500-.1 2.500-2.200 3.400-3.500 6"/></svg></span><span class="bento-label">Focus<br>areas</span></span>
-        <span class="bento-foot"><span class="bento-number">4</span><svg class="bento-graph" viewBox="0 0 92 44" aria-hidden="true"><path d="M3 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M3 38h16" stroke="currentColor" stroke-width="4"/><path d="M24 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M24 38h16" stroke="currentColor" stroke-width="4"/><path d="M45 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M45 38h16" stroke="currentColor" stroke-width="4"/><path d="M66 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M66 38h16" stroke="currentColor" stroke-width="4"/></svg></span>
+      <a class="bento-card is-glass" href="https://www.youtube.com/@Brewsbyali" target="_blank" rel="noopener noreferrer">
+        <span class="bento-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12" rx="4"/><path d="M10.500 9.500v5l4-2.500z"/></svg></span><span class="bento-label">YouTube<br>views</span></span>
+        <span class="bento-foot"><span class="bento-number">9.1M</span><svg class="bento-graph" viewBox="0 0 92 44" aria-hidden="true"><path d="M3 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M3 38h16" stroke="currentColor" stroke-width="4"/><path d="M24 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M24 38h16" stroke="currentColor" stroke-width="4"/><path d="M45 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M45 38h16" stroke="currentColor" stroke-width="4"/><path d="M66 38V26a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M66 38h16" stroke="currentColor" stroke-width="4"/></svg></span>
       </a>
       <a class="bento-card " href="#ebook">
         <span class="bento-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.800 4.500 5.300v12.500c2.500-.5 5.500-.3 7.500 1.200 2-1.500 5-1.700 7.500-1.200V5.300C17 4.800 14 5 12 6.500zM12 6.500V19"/></svg></span><span class="bento-label">Barista<br>ebook</span></span>
@@ -2382,7 +2395,12 @@ header{background:var(--sheen),rgba(255,250,243,.6)}
 
     <div class="social-cards">
       <img class="ring" src="glass-ring.webp" width="786" height="826" alt="" aria-hidden="true" loading="lazy">
-      <a class="social-card is-wide" data-social="instagram" href="https://www.instagram.com/find.alii/" target="_blank" rel="noopener noreferrer">
+      <a class="social-card is-wide" data-social="youtube" href="https://www.youtube.com/@Brewsbyali" target="_blank" rel="noopener noreferrer">
+        <span class="social-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12" rx="4"/><path d="M10.500 9.500v5l4-2.500z"/></svg></span><strong>YouTube</strong></span>
+        <span class="social-stats" hidden></span>
+        <span class="social-handle">BrewsbyAli ↗&#xFE0E;</span>
+      </a>
+      <a class="social-card" data-social="instagram" href="https://www.instagram.com/find.alii/" target="_blank" rel="noopener noreferrer">
         <span class="social-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.600" cy="7.400" r=".6" fill="currentColor"/></svg></span><strong>Instagram</strong></span>
         <span class="social-stats" hidden></span>
         <span class="social-handle">@find.alii ↗&#xFE0E;</span>
@@ -2392,11 +2410,7 @@ header{background:var(--sheen),rgba(255,250,243,.6)}
         <span class="social-stats" hidden></span>
         <span class="social-handle">@find.alii ↗&#xFE0E;</span>
       </a>
-      <a class="social-card" data-social="youtube" href="https://www.youtube.com/@Brewsbyali" target="_blank" rel="noopener noreferrer">
-        <span class="social-head"><span class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12" rx="4"/><path d="M10.500 9.500v5l4-2.500z"/></svg></span><strong>YouTube</strong></span>
-        <span class="social-stats" hidden></span>
-        <span class="social-handle">BrewsbyAli ↗&#xFE0E;</span>
-      </a>
+      <p class="social-note">From my own analytics, December 2026.</p>
     </div>
 
   </div>
@@ -2934,18 +2948,17 @@ header{background:var(--sheen),rgba(255,250,243,.6)}
 })();
 </script>
 <script>
-// Social media numbers: write them here, e.g. followers: "12.4K", views: "1.2M".
-// Anything left empty stays hidden on the site.
+// Social media numbers: change them here. Each line is [number, label].
+// An empty list keeps that card's numbers hidden.
 (() => {
   const numbers = {
-    instagram: { followers: "", views: "" },
-    tiktok: { followers: "", views: "" },
-    youtube: { subscribers: "", views: "" }
+    youtube: [["9.1M", "views, all time"], ["40.4K", "subscribers"], ["425K", "likes"]],
+    instagram: [["365K", "views in 90 days"], ["90K", "viewers"]],
+    tiktok: [["38.7K", "views in a year"]]
   };
-  Object.entries(numbers).forEach(([name, values]) => {
+  Object.entries(numbers).forEach(([name, list]) => {
     const box = document.querySelector(`[data-social="${name}"] .social-stats`);
-    Object.entries(values).forEach(([label, value]) => {
-      if (!value) return;
+    list.forEach(([value, label]) => {
       const item = document.createElement("span"), number = document.createElement("b");
       number.textContent = value;
       item.append(number, label);
